@@ -41,49 +41,49 @@ PROVIDERS = {
         "label": "Claude Code",
         "executables": ["claude"],
         "apps": ["Claude.app"],
-        "path": None,
-        "status": "native format; provider sync not configured",
-        "evidence": None,
+        "path": "~/.claude/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "cursor": {
         "label": "Cursor",
         "executables": ["cursor"],
         "apps": ["Cursor.app"],
-        "path": None,
-        "status": "not verified",
-        "evidence": None,
+        "path": "~/.cursor/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "gemini-cli": {
         "label": "Gemini CLI",
         "executables": ["gemini"],
         "apps": [],
-        "path": None,
-        "status": "not verified",
-        "evidence": None,
+        "path": "~/.gemini/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "opencode": {
         "label": "OpenCode",
         "executables": ["opencode"],
         "apps": ["OpenCode.app"],
-        "path": None,
-        "status": "not verified",
-        "evidence": None,
+        "path": "~/.config/opencode/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "github-copilot": {
         "label": "GitHub Copilot CLI",
         "executables": ["copilot"],
         "apps": [],
-        "path": None,
-        "status": "not verified",
-        "evidence": None,
+        "path": "~/.copilot/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "windsurf": {
         "label": "Windsurf",
         "executables": ["windsurf"],
         "apps": ["Windsurf.app"],
-        "path": None,
-        "status": "not verified",
-        "evidence": None,
+        "path": "~/.codeium/windsurf/skills",
+        "status": "Skills CLI documented directory; native discovery and execution unverified",
+        "evidence": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
     },
     "ollama": {
         "label": "Ollama model runtime",
@@ -783,52 +783,62 @@ def uninstall(names, target):
 
 
 def sync_providers(providers, target, apply=False):
-    """Reconcile missing skills into documented shared provider directories."""
+    """Reconcile missing skills into documented provider directories."""
     if not providers:
         providers = ["codex", "freebuff"]
-    if len(set(providers)) != len(providers) or any(name not in ("codex", "freebuff") for name in providers):
-        raise HubError("sync is configured only for the documented Codex and Freebuff shared skill path")
-    target = reject_symlink_components(target)
+    if len(set(providers)) != len(providers):
+        raise HubError("duplicate provider selection")
+    targets = {}
+    for name in providers:
+        profile = PROVIDERS.get(name)
+        if profile is None or not profile["path"]:
+            raise HubError(f"sync has no documented skills path for provider: {name}")
+        path = target if target is not None else profile["path"]
+        resolved = reject_symlink_components(path)
+        targets.setdefault(str(resolved), (resolved, []))[1].append(name)
     catalog = load_catalog()
-    manifest = read_manifest(target)
     entries = {entry["name"]: entry for entry in catalog["skills"]}
-    missing = []
-    conflicts = []
-    modified = []
-    updates = []
-    for name, entry in entries.items():
-        destination = target / name
-        record = manifest["skills"].get(name)
-        if destination.is_symlink():
-            conflicts.append(name)
-        elif destination.exists():
-            if record is None or not destination.is_dir():
+    results = {}
+    for target_path, provider_names in targets.values():
+        manifest = read_manifest(target_path)
+        missing = []
+        conflicts = []
+        modified = []
+        updates = []
+        for name, entry in entries.items():
+            destination = target_path / name
+            record = manifest["skills"].get(name)
+            if destination.is_symlink():
                 conflicts.append(name)
-            elif tree_hashes(destination) != record["files"]:
-                modified.append(name)
-            elif (tree_hashes(SKILLS_DIR / name) != record["files"]
-                    or catalog_metadata(entry) != metadata_from_record(record)):
-                updates.append(name)
-        else:
-            missing.append(name)
+            elif destination.exists():
+                if record is None or not destination.is_dir():
+                    conflicts.append(name)
+                elif tree_hashes(destination) != record["files"]:
+                    modified.append(name)
+                elif (tree_hashes(SKILLS_DIR / name) != record["files"]
+                        or catalog_metadata(entry) != metadata_from_record(record)):
+                    updates.append(name)
+            else:
+                missing.append(name)
 
-    mode = "apply" if apply else "dry run"
-    print(
-        f"{len(missing)} missing, {len(conflicts)} conflict, "
-        f"{len(modified)} modified, {len(updates)} update available ({mode})."
-    )
-    if apply and missing:
-        for path in install(missing, target):
-            print(f"Installed {path}")
-    elif missing:
-        print("Use --apply to install missing skills; existing folders are preserved.")
-    if updates:
-        print("Use update --skill NAME after reviewing the checkout to update managed skills.")
-    if conflicts or modified:
-        print("Resolve conflicts or review local edits manually; sync did not change those folders.")
-    if apply:
-        print(f"Synced to {target}")
-    return {"missing": missing, "conflicts": conflicts, "modified": modified, "updates": updates}
+        mode = "apply" if apply else "dry run"
+        label = ", ".join(PROVIDERS[name]["label"] for name in provider_names)
+        print(f"{label} ({target_path}): {len(missing)} missing, {len(conflicts)} conflict, "
+              f"{len(modified)} modified, {len(updates)} update available ({mode}).")
+        if apply and missing:
+            for path in install(missing, target_path):
+                print(f"Installed {path}")
+        elif missing:
+            print("Use --apply to install missing skills; existing folders are preserved.")
+        if updates:
+            print("Use update --skill NAME after reviewing the checkout to update managed skills.")
+        if conflicts or modified:
+            print("Resolve conflicts or review local edits manually; sync did not change those folders.")
+        if apply:
+            print(f"Synced to {target_path}")
+        results[str(target_path)] = {"missing": missing, "conflicts": conflicts,
+                                     "modified": modified, "updates": updates}
+    return results
 
 
 def doctor(target):
@@ -883,8 +893,9 @@ def main(argv=None):
     uninstall_selection.add_argument("--all", action="store_true")
     uninstall_parser.add_argument("--target", default="~/.agents/skills")
     sync_parser = subparsers.add_parser("sync", help="safely reconcile skills in shared provider directories")
-    sync_parser.add_argument("--provider", action="append", choices=("codex", "freebuff"), metavar="PROVIDER")
-    sync_parser.add_argument("--target", default=PROVIDER_PATH)
+    syncable = tuple(name for name, profile in PROVIDERS.items() if profile["path"])
+    sync_parser.add_argument("--provider", action="append", choices=syncable, metavar="PROVIDER")
+    sync_parser.add_argument("--target", default=None, help="optional shared target override")
     sync_parser.add_argument("--apply", action="store_true", help="install missing skills; never overwrite existing folders")
     doctor_parser = subparsers.add_parser("doctor", help="report installed agents and verified skill path support")
     doctor_parser.add_argument("--target", default=PROVIDER_PATH)

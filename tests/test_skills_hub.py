@@ -1,4 +1,6 @@
 import json
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -179,6 +181,39 @@ class SkillsHubTests(unittest.TestCase):
             self.assertEqual(applied.returncode, 0, applied.stderr)
             self.assertEqual(len(list(target.glob("*/SKILL.md"))), 85)
             self.assertEqual(applied.stdout.count("Synced to"), 1)
+
+    def test_sync_supports_documented_provider_with_safe_target_override(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "cursor-skills"
+            result = run_cli(
+                "sync", "--provider", "cursor", "--target", str(target), "--apply"
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 85)
+            self.assertIn("Synced to", result.stdout)
+
+    def test_provider_paths_are_labeled_as_unverified_documented_mappings(self):
+        for provider in ("claude-code", "cursor", "gemini-cli", "opencode", "github-copilot", "windsurf"):
+            profile = skills_hub.PROVIDERS[provider]
+            self.assertIsNotNone(profile["path"])
+            self.assertIn("unverified", profile["status"])
+            self.assertIn("vercel-labs/skills", profile["evidence"])
+
+    def test_sync_uses_documented_provider_default_path_in_dry_run(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "cursor" / "skills"
+            old_path = skills_hub.PROVIDERS["cursor"]["path"]
+            skills_hub.PROVIDERS["cursor"]["path"] = str(target)
+            try:
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    result = skills_hub.sync_providers(["cursor"], None)
+                resolved_target = str(target.resolve())
+                self.assertEqual(len(result[resolved_target]["missing"]), 85)
+                self.assertFalse(target.exists())
+                self.assertIn("dry run", output.getvalue())
+            finally:
+                skills_hub.PROVIDERS["cursor"]["path"] = old_path
 
     def test_sync_preserves_unmanaged_and_modified_skill_folders(self):
         with tempfile.TemporaryDirectory() as temp_dir:

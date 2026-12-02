@@ -22,7 +22,7 @@ python3 tools/skills_hub.py update --skill code-review
 python3 tools/skills_hub.py rollback --skill code-review
 ```
 
-`sync` currently supports the documented Codex and Freebuff shared path, with dry-run as the default and conflicts preserved. `doctor` reports detected runtimes and evidence without claiming skill execution. See the [compatibility status](docs/COMPATIBILITY.md) and test the exact agent version before relying on discovery.
+`sync` defaults to the shared Codex and Freebuff path. It can also target skill directories documented by the Skills CLI provider matrix for Claude Code, Cursor, Gemini CLI, OpenCode, Copilot, and Windsurf. Sync is dry-run by default and preserves conflicts; these path mappings do not verify native discovery or execution. `doctor` reports runtime presence and evidence without claiming skill use. See the [compatibility status](docs/COMPATIBILITY.md) and test the exact agent version before relying on discovery.
 
 ## Contents
 
@@ -53,6 +53,8 @@ python3 tools/skills_hub.py uninstall --skill seo --target ./skills
 python3 tools/skills_hub.py uninstall --all --target ./skills
 python3 tools/skills_hub.py sync --provider codex --provider freebuff  # dry run
 python3 tools/skills_hub.py sync --provider codex --apply
+python3 tools/skills_hub.py sync --provider cursor  # mapped-path dry run
+python3 tools/skills_hub.py sync --provider cursor --apply
 python3 tools/skills_hub.py doctor
 ```
 
@@ -69,4 +71,4 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Origin
 
 ## Current limits
 
-This is an active foundation, not a finished universal ecosystem. Local installation is verified; agent discovery and execution are not. `update` refreshes from this checkout’s catalog and retains one rollback snapshot per skill in `.skills-hub-backups`; it refuses locally modified skills and a second update until rollback consumes that snapshot. Remote upstream update checks, synchronization to provider-specific paths beyond Codex and Freebuff, and end-to-end skill behavior evaluation remain on the work list. MCP candidates are cataloged only; no server has been installed or configured. Compatibility claims stay unverified until tested with the actual agent and installed version.
+This is an active foundation, not a finished universal ecosystem. Local installation is verified; agent discovery and execution are not. `update` refreshes from this checkout’s catalog and retains one rollback snapshot per skill in `.skills-hub-backups`; it refuses locally modified skills and a second update until rollback consumes that snapshot. Remote upstream update checks and end-to-end skill behavior evaluation remain on the work list. MCP candidates are cataloged only; no server has been installed or configured. Compatibility claims stay unverified until tested with the actual agent and installed version.

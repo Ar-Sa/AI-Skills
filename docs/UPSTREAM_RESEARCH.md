@@ -61,3 +61,9 @@ For each candidate, record the source URL and immutable commit, inspect its skil
 - The official [MCP fetch server](https://github.com/modelcontextprotocol/servers/tree/c799c8552b0f27b7a33a7b9233773da144dddcf5/src/fetch), package `mcp-server-fetch@2026.11.18`.
 
 The upstream [v2.5.0 release notes](https://github.com/modelcontextprotocol/servers/releases/tag/v2.5.0) report security fixes for multiple reference servers. The catalog therefore records an explicit version and re-review requirement; it does not imply these candidates are secure for every environment. The older [PostgreSQL reference server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres) is archived and excluded from the recommended candidates. No MCP server was installed, configured, or launched.
+
+
+## Original skills
+
+- `technical-seo`: created because the evaluated SEO collection contained unsupported ranking claims and risky vendor-hosted automation. It gives an evidence-first crawl, indexation, canonicalization, structured-data, and measurement workflow. References current official [Google Search Central](https://developers.google.com/search/docs) guidance and [web.dev Core Web Vitals](https://web.dev/articles/vitals); verify volatile details when used.
+- `local-seo`: created as a focused workflow for eligible real-world businesses. It uses official [Business Profile eligibility and representation policies](https://support.google.com/business/answer/3038177) and [LocalBusiness structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/local-business). It forbids fabricated locations/reviews and gates account changes.

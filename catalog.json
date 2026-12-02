@@ -1869,6 +1869,46 @@
         "cloud deployment requires explicit authorization"
       ],
       "security_review": "upstream docs and links statically reviewed; instructions adapted; no scripts or commands run"
+    },
+    {
+      "name": "technical-seo",
+      "description": "Audit and improve technical crawlability, indexing, canonicalization, structured data, international signals, and search measurement using current evidence.",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized site/code/analytics evidence",
+        "external crawling, account access, and changes require explicit authorization"
+      ],
+      "security_review": "original workflow grounded in official Google Search Central and web.dev documentation; repository review, not independently certified"
+    },
+    {
+      "name": "local-seo",
+      "description": "Improve local search visibility for real eligible businesses through accurate location pages, local business data, and evidence-based measurement.",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized business and listing evidence",
+        "account changes, publishing, and customer outreach require explicit authorization"
+      ],
+      "security_review": "original workflow grounded in official Google Business Profile and Search Central policies; repository review, not independently certified"
     }
   ]
 }

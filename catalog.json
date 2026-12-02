@@ -1220,6 +1220,144 @@
         "downloading/executing binaries, pushing changes, or triggering CI requires explicit authorization"
       ],
       "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "redis-core",
+      "description": "Core Redis modeling guidance \u2014 choose the right data structure (String, Hash, List, Set, Sorted Set, JSON, Stream, Vector Set) and use consistent colon-separated key names. Use when designing a Redis data model, caching objects, deciding between Hash and JSON, building counters, leaderboards, membership sets, or session stores, or when reviewing/cleaning up Redis key naming.",
+      "category": "database-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-core",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-core"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "redis-connections",
+      "description": "Redis client and connection guidance covering connection pooling, multiplexing, pipelining, client-side caching with RESP3, avoiding slow commands (KEYS, SMEMBERS, HGETALL), and tuning socket timeouts. Use when configuring a Redis client (redis-py, Jedis, Lettuce, NRedisStack), batching commands for throughput, eliminating per-request connection creation, iterating large keyspaces with SCAN, enabling client-side caching for read-heavy workloads, or setting connect and read timeouts.",
+      "category": "database-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-connections",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-connections"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "redis-clustering",
+      "description": "Redis Cluster and replication guidance covering hash tags for multi-key operations, avoiding CROSSSLOT errors, and reading from replicas to scale read-heavy workloads. Use when designing keys for a sharded Redis Cluster, debugging CROSSSLOT errors on MGET / SDIFF / pipelines, configuring a multi-key transaction in a cluster, or routing reads to replicas for caches, analytics, or dashboards.",
+      "category": "database-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-clustering",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-clustering"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "redis-security",
+      "description": "Redis security guidance covering authentication (requirepass and ACL users), TLS, ACL-based least-privilege access control, restricting network exposure via bind and protected-mode, firewall rules, and disabling dangerous commands. Use when deploying Redis to production, defining ACL users for an application, configuring TLS connections, locking down a Redis instance behind a firewall, or auditing a Redis deployment for security hardening.",
+      "category": "security-cybersecurity",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-security",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-security"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "redis-observability",
+      "description": "Redis observability guidance \u2014 which metrics to monitor (memory, connections, hit ratio, ops/sec, rejected connections), which built-in commands to reach for during incident triage (SLOWLOG, INFO, MEMORY DOCTOR, CLIENT LIST, FT.PROFILE), and when to use the Redis Insight GUI. Use when setting up monitoring or alerts for a Redis instance, diagnosing a performance regression, profiling a slow FT.SEARCH query, or wiring Redis metrics into Prometheus, Datadog, or similar.",
+      "category": "database-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-observability",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-observability"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "redis-search",
+      "description": "Redis Search guidance covering FT.CREATE schema design, field type selection (TEXT, TAG, NUMERIC, GEO, GEOSHAPE, VECTOR, JSON path), DIALECT 2 query syntax, FT.SEARCH / FT.AGGREGATE / FT.HYBRID command selection, vector similarity with HNSW or FLAT, hybrid retrieval combining lexical and vector ranking, RAG pipelines, zero-downtime index updates via aliases, and debugging with FT.PROFILE and FT.EXPLAIN. Use when defining a search index on Hash or JSON documents, writing FT.SEARCH queries with filters, sorting, aggregation, or vector KNN, tuning HNSW parameters, building a RAG retrieval pipeline, or troubleshooting slow or empty search results.",
+      "category": "ai-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "redis/agent-skills",
+        "path": "skills/redis-search",
+        "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+        "url": "https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-search"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Redis OSS and Redis Cloud behavior varies by server/client version; Hub runtime discovery not verified"
+      ],
+      "permissions": [
+        "read authorized application and infrastructure context",
+        "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
+      ],
+      "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
     }
   ]
 }

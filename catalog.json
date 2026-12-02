@@ -894,6 +894,29 @@
         "actual assistive-technology testing requires the target environment and installed tools"
       ],
       "security_review": "MIT instruction, reference, checklist, and evaluation files statically reviewed; no executable helpers; cross-skill routes adapted; no conformance claim without scoped evidence"
+    },
+    {
+      "name": "nextjs",
+      "description": "Build, modify, review, migrate, and debug Next.js applications using installed-version evidence and current official documentation.",
+      "category": "software-engineering",
+      "version": "0.1.12",
+      "source": {
+        "type": "upstream",
+        "repository": "blakee-marcus/nextjs-skill",
+        "path": "SKILL.md + references/",
+        "commit": "6cf3bbcb9b7e3b3025ff5ae4d4b14b1a32660871",
+        "url": "https://github.com/blakee-marcus/nextjs-skill/tree/6cf3bbcb9b7e3b3025ff5ae4d4b14b1a32660871"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; README reports Hermes Agent runtime testing only; Hub discovery and task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files and current official Next.js documentation",
+        "edit and run project checks only within user-authorized scope"
+      ],
+      "security_review": "MIT instructions and 19 references statically reviewed; upstream scripts and tests excluded; docs links adapted; no external clients or scripts included; not independently certified"
     }
   ]
 }

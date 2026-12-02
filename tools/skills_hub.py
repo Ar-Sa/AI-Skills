@@ -317,6 +317,12 @@ def read_frontmatter(path):
     return fields
 
 
+def is_semver(value):
+    return isinstance(value, str) and re.fullmatch(
+        r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", value
+    ) is not None
+
+
 def validate():
     catalog = load_catalog()
     if catalog.get("schema_version") != 1:
@@ -352,7 +358,7 @@ def validate():
             raise HubError(f"{name}: description must be a non-empty string")
         if len(entry["description"]) > 1024 or any(c in entry["description"] for c in "<>"):
             raise HubError(f"{name}: description violates Agent Skills metadata limits")
-        if not re.fullmatch(r"0|[1-9][0-9]*\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", str(entry["version"])):
+        if not is_semver(str(entry["version"])):
             raise HubError(f"{name}: version must be semantic MAJOR.MINOR.PATCH")
         if not isinstance(entry["category"], str) or not entry["category"].strip():
             raise HubError(f"{name}: category must be a non-empty string")

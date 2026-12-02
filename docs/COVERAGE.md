@@ -1,12 +1,12 @@
 # Coverage and acquisition backlog
 
-Inventory snapshot: 2026-12-02; 79 skills cataloged. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
+Inventory snapshot: 2026-12-02; 82 skills cataloged. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
 
 | Area | Current coverage | Highest-priority gaps |
 | --- | --- | --- |
-| Software engineering | Partial: general engineering, focused React, TypeScript, Node.js runtime and Fastify APIs, REST/interface and GraphQL schema design, version-aware Next.js, system design, database/Postgres and Redis, cloud/DevOps including GCP Cloud Build/Cloud Run/Cloud Deploy, Docker image-build strategy, AWS CDK/database/container/SDK, Terraform style and MongoDB schemas, AI/MCP, debugging, TDD | API server frameworks beyond Fastify, dependency and performance maintenance |
+| Software engineering | Partial: general engineering, focused React, TypeScript, JavaScript language semantics, Node.js runtime and Fastify APIs, REST/interface and GraphQL schema design, version-aware Next.js, system design, database/Postgres, Redis, and Google Cloud SQL, cloud/DevOps including GCP Cloud Build/Cloud Run/Cloud Deploy, Docker image-build strategy, AWS CDK/database/container/SDK, Terraform style and MongoDB schemas, AI/MCP, debugging, TDD | API server frameworks beyond Fastify, dependency and performance maintenance |
 | Website and mobile design | Partial: product/frontend design, mobile application development, upstream Flutter layout/routing, architecture, HTTP/JSON, and widget/integration test workflows, WCAG 2.2 web accessibility workflow | Design systems, research and usability tests, conversion/onboarding, React Native depth; selected Expo overview, project structure, router, UI, animation, and data-fetching workflows (no live runtime verification), visual regression, mobile accessibility and live browser/AT verification |
-| Code review and QA | Partial: code review, general testing, Playwright web testing and expanded Playwright best practices, verification | database/mobile/accessibility/security/load tests, performance and memory analysis, bulk PR/release readiness |
+| Code review and QA | Partial: code review, general testing, expanded Playwright authoring and browser DevTools guidance, verification | database/mobile/accessibility/security/load tests, performance and memory analysis, bulk PR/release readiness |
 | SEO and visibility | Partial: general SEO, content briefs, international SEO, and comparison pages | Technical/local/international/programmatic SEO, keyword/backlink workflows, Search Console, structured data/indexing, AI search visibility |
 | Executive leadership | Partial: general executive leadership | Hiring, delegation, fundraising, board reporting, crisis management, detailed financial planning |
 | Business operations | Partial: general operations | Sales/CRM, pricing, cash flow, financial models, customer success, automation and KPI workflows |

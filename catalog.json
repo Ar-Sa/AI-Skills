@@ -1772,6 +1772,75 @@
         "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
       ],
       "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific metadata removed; package changes and command execution gated; no helper scripts included."
+    },
+    {
+      "name": "modern-javascript",
+      "description": "Implement or debug JavaScript language behavior, including promise completion, async iteration, mutation, and runtime compatibility. Use for ECMAScript semantics or polyfill/transform choices; not unrelated framework or TypeScript type design.",
+      "category": "software-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "ccheney/robust-skills",
+        "path": "skills/modern-javascript",
+        "commit": "0eea7b060d12e3520556a73b15fbfa79480987d1",
+        "url": "https://github.com/ccheney/robust-skills/tree/0eea7b060d12e3520556a73b15fbfa79480987d1/skills/modern-javascript"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; guidance depends on the current runtime, browser, database, and provider versions; live execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "installing/configuring dependencies, accessing browser or database state, modifying project files, or running tools requires explicit authorization"
+      ],
+      "security_review": "Focused JavaScript semantics/runtime compatibility instructions and all referenced documentation statically reviewed; small community repository, no scripts."
+    },
+    {
+      "name": "browser-testing-with-devtools",
+      "description": "Use an explicitly authorized and already available Chrome DevTools MCP capability to inspect browser DOM, accessibility, console, network, and performance during web testing. Do not assume the MCP server is configured; use Playwright guidance when it is unavailable.",
+      "category": "testing-quality",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "addyosmani/agent-skills",
+        "path": "skills/browser-testing-with-devtools",
+        "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "url": "https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/browser-testing-with-devtools"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; guidance depends on the current runtime, browser, database, and provider versions; live execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "installing/configuring dependencies, accessing browser or database state, modifying project files, or running tools requires explicit authorization"
+      ],
+      "security_review": "MIT browser inspection workflow statically reviewed; npm package setup pinned to 1.14.0 and gated; authenticated profile and page-side effects require authorization; no MCP configured."
+    },
+    {
+      "name": "cloud-sql-basics",
+      "description": "Plan and review Cloud SQL for PostgreSQL, MySQL, and SQL Server, including architecture, IAM, secure connectivity, operations, backups, recovery, and managed-service tradeoffs.",
+      "category": "database-engineering",
+      "version": "1.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "google/skills",
+        "path": "skills/cloud/cloud-sql-basics",
+        "commit": "57803b3a2e350468f3e4ddd114a8ea58448c456d",
+        "url": "https://github.com/google/skills/tree/57803b3a2e350468f3e4ddd114a8ea58448c456d/skills/cloud/cloud-sql-basics"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; guidance depends on the current runtime, browser, database, and provider versions; live execution not verified"
+      ],
+      "permissions": [
+        "read authorized infrastructure context",
+        "database access and any authentication, API enablement, IAM, instance, backup/restore, failover, or other cloud operation requires explicit authorization and cost review"
+      ],
+      "security_review": "Google Cloud SQL guidance and references statically reviewed; removed provider-specific MCP guide, inline passwords, and `--quiet`; live cloud/database access and billable changes authorization-gated. No Cloud SQL commands run."
     }
   ]
 }

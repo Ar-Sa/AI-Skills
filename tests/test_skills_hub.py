@@ -35,7 +35,7 @@ class SkillsHubTests(unittest.TestCase):
     def test_validate_checks_all_catalogued_skills(self):
         result = run_cli("validate")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("Valid: 85 skills", result.stdout)
+        self.assertIn("Valid: 87 skills", result.stdout)
 
     def test_mcp_capability_catalog_is_reviewed_metadata_and_never_installs(self):
         result = run_cli("capabilities")
@@ -73,7 +73,7 @@ class SkillsHubTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         catalog = json.loads(result.stdout)
         categories = {entry["category"] for entry in catalog["skills"]}
-        self.assertEqual(len(catalog["skills"]), 85)
+        self.assertEqual(len(catalog["skills"]), 87)
         self.assertTrue({
             "software-engineering", "website-mobile-design", "code-review-quality-assurance",
             "seo-online-visibility", "executive-leadership", "running-growing-business",
@@ -94,6 +94,12 @@ class SkillsHubTests(unittest.TestCase):
         result = run_cli("search", "local business profile")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("local-seo", result.stdout)
+        result = run_cli("search", "pricing packaging willingness")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("pricing", result.stdout)
+        result = run_cli("search", "interviews surveys customer")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("customer-research", result.stdout)
 
     def test_install_copies_skill_and_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -161,7 +167,7 @@ class SkillsHubTests(unittest.TestCase):
             target = Path(temp_dir) / "skills"
             result = run_cli("install", "--all", "--target", str(target))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 85)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 87)
 
     def test_sync_is_dry_run_by_default_and_deduplicates_shared_provider_path(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -171,7 +177,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target),
             )
             self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
-            self.assertIn("85 missing", dry_run.stdout)
+            self.assertIn("87 missing", dry_run.stdout)
             self.assertFalse(target.exists())
 
             applied = run_cli(
@@ -179,7 +185,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target), "--apply",
             )
             self.assertEqual(applied.returncode, 0, applied.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 85)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 87)
             self.assertEqual(applied.stdout.count("Synced to"), 1)
 
     def test_sync_supports_documented_provider_with_safe_target_override(self):
@@ -189,7 +195,7 @@ class SkillsHubTests(unittest.TestCase):
                 "sync", "--provider", "cursor", "--target", str(target), "--apply"
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 85)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 87)
             self.assertIn("Synced to", result.stdout)
 
     def test_provider_paths_are_labeled_as_unverified_documented_mappings(self):
@@ -209,7 +215,7 @@ class SkillsHubTests(unittest.TestCase):
                 with contextlib.redirect_stdout(output):
                     result = skills_hub.sync_providers(["cursor"], None)
                 resolved_target = str(target.resolve())
-                self.assertEqual(len(result[resolved_target]["missing"]), 85)
+                self.assertEqual(len(result[resolved_target]["missing"]), 87)
                 self.assertFalse(target.exists())
                 self.assertIn("dry run", output.getvalue())
             finally:
@@ -378,7 +384,7 @@ class SkillsHubTests(unittest.TestCase):
         catalog = json.loads(result.stdout)
         upstream = [entry for entry in catalog["skills"] if entry["source"]["type"] == "upstream"]
         self.assertEqual({entry["name"] for entry in upstream}, {
-            "mcp-builder", "frontend-design", "webapp-testing", "skill-creator", "supabase-postgres-best-practices", "azure-kubernetes", "fastapi",
+            "mcp-builder", "frontend-design", "webapp-testing", "skill-creator", "supabase-postgres-best-practices", "azure-kubernetes", "fastapi", "customer-research", "pricing",
             "azure-kubernetes-app-deploy", "azure-kubernetes-automatic-readiness",
             "systematic-debugging", "test-driven-development", "verification-before-completion",
             "seo-content-brief", "seo-hreflang", "seo-competitor-pages",

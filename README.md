@@ -1,6 +1,6 @@
 # AI Skills Hub
 
-A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 85 skills: 21 original workflows and sixty-four vetted upstream skills with pinned commits, per-skill licenses, and provenance.
+A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 87 skills: 21 original workflows and sixty-six vetted upstream skills with pinned commits, per-skill licenses, and provenance.
 
 ## Quick start
 

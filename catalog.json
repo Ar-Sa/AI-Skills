@@ -1909,6 +1909,52 @@
         "account changes, publishing, and customer outreach require explicit authorization"
       ],
       "security_review": "original workflow grounded in official Google Business Profile and Search Central policies; repository review, not independently certified"
+    },
+    {
+      "name": "customer-research",
+      "description": "Plan, conduct, or synthesize authorized customer research from interviews, surveys, support feedback, and public reviews. Use to identify customer jobs, pains, language, alternatives, confidence, and follow-up questions without overstating limited evidence.",
+      "category": "running-growing-business",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "coreyhaines31/marketingskills",
+        "path": "skills/customer-research",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/customer-research"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read user-authorized customer data",
+        "external research access, outreach, recording, CRM use, or incentives require explicit authorization and required consent"
+      ],
+      "security_review": "MIT upstream workflow statically reviewed and adapted for transparency, sampling limits, privacy, lawful public-source use, and tool authorization"
+    },
+    {
+      "name": "pricing",
+      "description": "Develop or review pricing, packaging, value metrics, willingness-to-pay research, price changes, and pricing-page clarity using customer, market, and unit-economics evidence.",
+      "category": "business-marketing-growth",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "coreyhaines31/marketingskills",
+        "path": "skills/pricing",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "url": "https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills/pricing"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized market, customer, contract, and financial evidence",
+        "live price changes, customer communication, experiments, paid services, or account changes require explicit authorization"
+      ],
+      "security_review": "MIT upstream skill statically reviewed and adapted to remove unsupported universal price/retention thresholds and AI-search claims; live pricing and legal constraints gated"
     }
   ]
 }

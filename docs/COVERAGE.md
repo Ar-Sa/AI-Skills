@@ -1,6 +1,6 @@
 # Coverage and acquisition backlog
 
-Inventory snapshot: 2026-12-02; 85 skills cataloged. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
+Inventory snapshot: 2026-12-02; 87 skills cataloged. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
 
 | Area | Current coverage | Highest-priority gaps |
 | --- | --- | --- |
@@ -9,10 +9,10 @@ Inventory snapshot: 2026-12-02; 85 skills cataloged. A listed category means the
 | Code review and QA | Partial: code review, general testing, expanded Playwright authoring and browser DevTools guidance, verification | database/mobile/accessibility/security/load tests, performance and memory analysis, bulk PR/release readiness |
 | SEO and visibility | Partial: general SEO, technical SEO, local SEO, content briefs, international SEO, and comparison pages | Programmatic SEO depth, keyword/backlink research, Search Console adapters, and measured AI search visibility |
 | Executive leadership | Partial: general executive leadership | Hiring, delegation, fundraising, board reporting, crisis management, detailed financial planning |
-| Business operations | Partial: general operations | Sales/CRM, pricing, cash flow, financial models, customer success, automation and KPI workflows |
-| Entrepreneurship | Partial: idea generation and validation | TAM/SAM/SOM, customer discovery, feasibility, competitor analysis, MVP and go-to-market detail |
+| Business operations | Partial: general operations, upstream pricing framework | Sales/CRM, cash flow, financial models, customer success, automation and KPI workflows |
+| Entrepreneurship | Partial: idea generation and validation, customer discovery workflows | TAM/SAM/SOM, feasibility, competitor analysis, MVP and go-to-market detail |
 | Investment research | Partial: research and analysis | Statement analysis, DCF, technical/quant, portfolios, ETFs/dividends, backtesting, timestamped data adapters |
-| Marketing and growth | Partial: general growth and social content | Paid ads, email, affiliate/referral, attribution, analytics and channel-specific campaign skills |
+| Marketing and growth | Partial: general growth, social content, upstream customer-research and pricing workflows | Paid ads, email, affiliate/referral, attribution, analytics and channel-specific campaign skills |
 | Security | Partial: application security and AKS safeguards; credential-free MCP candidate catalog with explicit permission/risk metadata | Cloud/API/database/identity security, incident response, privacy, threat modeling, AI-agent security |
 | Legal and compliance | Partial: general compliance and upstream GDPR data-mapping draft | CCPA/CPRA, SOC 2/ISO/NIST/PCI/HIPAA, EU AI Act, evidence collection and update process |
 | Video and multimedia | Partial: video production plus upstream AI-video production workflow | Verified provider/tool adapters, FFmpeg execution, and actual end-to-end media generation remain unverified |

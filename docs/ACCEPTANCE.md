@@ -5,9 +5,9 @@ Snapshot: 2026-12-02. A passing catalog or install check proves file-level behav
 | Criterion | Status | Evidence and remaining scope |
 | --- | --- | --- |
 | All requested broad categories have a starting skill | **PASS** | The 13 broad categories in the brief each have at least one relevant skill; the catalog groups them into 18 narrower categories. Detailed subcategory gaps remain and are tracked in [COVERAGE.md](COVERAGE.md). |
-| Upstream provenance, immutable pins, licenses, metadata, and local Markdown links | **PASS** | `python3 tools/skills_hub.py validate` passes all 72 entries. Upstream packages retain their per-source `LICENSE.txt` and `UPSTREAM.md`; validation checks skill directories for symlinks and local Markdown link errors. Static acquisition review does not certify upstream factual correctness. |
+| Upstream provenance, immutable pins, licenses, metadata, and local Markdown links | **PASS** | `python3 tools/skills_hub.py validate` passes all 73 entries. Upstream packages retain their per-source `LICENSE.txt` and `UPSTREAM.md`; validation checks skill directories for symlinks and local Markdown link errors. Static acquisition review does not certify upstream factual correctness. |
 | Installer, update, rollback, removal, symlink defense, metadata migration | **PASS** | 21 local unit tests pass, including symlinked ancestors with `..`, unmanaged-folder preservation, content and metadata-only rollback, and malformed rollback metadata. Upstream updates are still from the current checkout; there is no remote update checker. |
-| Central installation on this Mac | **PASS** | 72 managed skill folders are in `~/.agents/skills/`; all installed file hashes match this checkout. `sync --provider codex --provider freebuff` reports 0 missing, conflicts, modified skills, or available updates. Four recently adapted skills have retained rollback snapshots. |
+| Central installation on this Mac | **PASS** | 73 managed skill folders are in `~/.agents/skills/`; all installed file hashes match this checkout. `sync --provider codex --provider freebuff` reports 0 missing, conflicts, modified skills, or available updates. Four recently adapted skills have retained rollback snapshots. |
 | Codex and Freebuff skill discovery and execution | **BLOCKED** | Both products are detected and document the shared `~/.agents/skills/` path. No representative skill was invoked in either runtime. Freebuff desktop UI verification was unavailable because Computer Use permission was not granted; Freebuff runtime loading can also depend on `includeHomeSkills` configuration. |
 | Other provider integrations | **FAIL** | `doctor` detects installed apps/CLIs conservatively. Claude Code, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, and Ollama-specific adapters are not configured here. Ollama is a model runtime and needs a separate agent layer. Muse's documented personal app does not support custom file-based skills. |
 | Representative real tasks, skill selection/composition, conflict behavior, and provider failure recovery | **BLOCKED** | No live agent execution or behavior evaluation has been completed. Imported scripts were statically reviewed where applicable; they were not run as part of acquisition. |
@@ -17,8 +17,8 @@ Snapshot: 2026-12-02. A passing catalog or install check proves file-level behav
 
 ## Current local evidence
 
-- Catalog validator: `Valid: 72 skills`.
+- Catalog validator: `Valid: 73 skills`.
 - Unit suite: 21 tests pass on Python 3.9.6.
-- Local installation: 72 managed folders; source/content hash comparison passes.
+- Local installation: 73 managed folders; source/content hash comparison passes.
 - Shared-path synchronization: dry run reports no drift.
 - Provider health report explicitly states that discovery and skill execution are unverified.

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "software-engineering",
+      "description": "Design, implement, debug, or improve application code and software architecture.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read repository files", "edit only when authorized"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "product-design",
+      "description": "Plan, critique, or improve responsive websites, mobile apps, and product user experiences.",
+      "category": "website-mobile-design",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read supplied product context"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "code-review",
+      "description": "Review code changes for correctness, regressions, security, maintainability, and test gaps.",
+      "category": "code-review-quality-assurance",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read authorized code and diffs"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "seo",
+      "description": "Audit and improve a website's technical SEO, discoverability, and search-focused content.",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read supplied website and analytics evidence"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "executive-leadership",
+      "description": "Structure executive decisions, strategy, communication, and organizational priorities.",
+      "category": "executive-leadership",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["use only information authorized for the task"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "business-operations",
+      "description": "Improve business processes, SaaS operations, product delivery, customer retention, churn, and unit economics.",
+      "category": "running-growing-business",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["use only business data authorized for the task"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "entrepreneurship",
+      "description": "Generate and validate business ideas, customer problems, markets, and MVP experiments.",
+      "category": "business-ideas-entrepreneurship",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["use public or authorized research evidence"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "investment-research",
+      "description": "Analyze public-market investments using verified data, explicit assumptions, and risk scenarios.",
+      "category": "stock-market-investment-research",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read cited public data; no trade execution"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "marketing-growth",
+      "description": "Develop evidence-based marketing, positioning, acquisition, and conversion experiments.",
+      "category": "business-marketing-growth",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read supplied marketing evidence; no unapproved spend or publishing"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "application-security",
+      "description": "Identify and remediate application, API, cloud, and supply-chain security risks defensively.",
+      "category": "security-cybersecurity",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read authorized systems; testing requires explicit scope and authorization"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "compliance",
+      "description": "Map privacy, AI, accessibility, and security obligations into evidence-backed compliance work.",
+      "category": "legal-regulatory-compliance",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read authorized policy and control evidence"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "video-production",
+      "description": "Plan an original video from concept through script, storyboard, production, and accessible delivery.",
+      "category": "ai-video-multimedia",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["use only licensed or authorized media assets"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "social-media",
+      "description": "Plan original, platform-aware social content, publishing calendars, and performance measurement.",
+      "category": "social-media-content-publishing-growth",
+      "version": "1.0.0",
+      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": ["Agent Skills format; provider discovery not verified"],
+      "permissions": ["read authorized analytics; publishing requires explicit authorization"],
+      "security_review": "instruction-only; repository review, not independently certified"
+    }
+  ]
+}

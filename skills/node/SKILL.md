@@ -1,6 +1,6 @@
 ---
 name: node
-description: Provides domain-specific best practices for Node.js development with TypeScript, covering type stripping, async patterns, error handling, streams, modules, testing, performance, caching, logging, and more. Use when setting up Node.js projects with native TypeScript support, configuring type stripping (--experimental-strip-types), writing Node 22+ TypeScript without a build step, or when the user mentions 'native TypeScript in Node', 'strip types', 'Node 22 TypeScript', '.ts files without compilation', 'ts-node alternative', or needs guidance on error handling, graceful shutdown, flaky tests, profiling, or environment configuration in Node.js. Helps configure tsconfig.json for type stripping, set up package.json scripts, handle module resolution and import extensions, and apply robust patterns across the full Node.js stack.
+description: Provides domain-specific best practices for Node.js development with TypeScript, covering type stripping, async patterns, error handling, streams, modules, testing, performance, caching, logging, and more. Use when setting up Node.js projects with native TypeScript support, configuring type stripping (--experimental-strip-types), writing TypeScript without a build step on a compatible Node version, or when the user mentions 'native TypeScript in Node', 'strip types', 'Node 22 TypeScript', '.ts files without compilation', 'ts-node alternative', or needs guidance on error handling, graceful shutdown, flaky tests, profiling, or environment configuration in Node.js. Helps configure tsconfig.json for type stripping, set up package.json scripts, handle module resolution and import extensions, and apply robust patterns across the full Node.js stack.
 metadata:
   tags: node, nodejs, javascript, typescript, type-stripping, backend, server
 ---
@@ -13,7 +13,7 @@ Use this skill whenever you are dealing with Node.js code to obtain domain-speci
 
 ## TypeScript with Type Stripping
 
-When writing TypeScript for Node.js, use **type stripping** (Node.js 22.6+) instead of build tools like ts-node or tsx. Type stripping runs TypeScript directly by removing type annotations at runtime without transpilation.
+For TypeScript that uses only erasable syntax and fits Node's module/extension rules, consider built-in type stripping. It was added in Node.js 22.6; current Node documentation marks it stable starting in Node.js 24.12. For other syntax, tsconfig-driven transforms, path aliases, or broader TypeScript support, use an appropriate build tool such as tsx. Check the installed Node version and [official TypeScript support documentation](https://nodejs.org/api/typescript.html).
 
 Key requirements for type stripping compatibility:
 - Use `import type` for type-only imports

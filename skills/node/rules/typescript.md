@@ -7,25 +7,17 @@ metadata:
 
 # TypeScript in Node.js
 
-## Use Type Stripping
+## Use Type Stripping When the Runtime Fits
 
-Node.js 22.6+ supports running TypeScript files directly by stripping types at runtime. In Node.js 23.6+ and 24+, type stripping is enabled by default.
+Node.js added built-in TypeScript type stripping in v22.6. It is enabled by default from v22.18.0 and v23.6.0; it became stable in v24.12.0 and v25.2.0. Check the exact installed Node release and the [current official TypeScript support documentation](https://nodejs.org/api/typescript.html) before relying on it.
 
-### node.js 20.x and 22.x
-
-Enable with the experimental flag:
-
-```bash
-node --experimental-strip-types app.ts
-```
-
-### Node.js 22.19+, 23.6+ and 24+
-
-TypeScript files run directly without flags:
+For current supported LTS releases with stable type stripping, a compatible file can run directly:
 
 ```bash
 node app.ts
 ```
+
+Node type stripping removes erasable type syntax only; it performs no type checking, does not read `tsconfig.json`, does not apply path aliases or compiler transforms, and rejects syntax that requires code generation. Use a build tool or runtime such as `tsx` when the project requires those features.
 
 ## Type Stripping Requirements
 
@@ -125,7 +117,7 @@ class Service {}
 Use `.ts` extensions in imports. TypeScript will rewrite them to `.js` during build:
 
 ```typescript
-// GOOD - .ts extension (works with type stripping, rewritten during build)
+// GOOD for Node type stripping; a build must opt into rewriteRelativeImportExtensions to emit .js specifiers
 import { helper } from './helper.ts';
 import type { Config } from './types.ts';
 

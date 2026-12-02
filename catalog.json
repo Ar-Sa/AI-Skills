@@ -1476,7 +1476,7 @@
     },
     {
       "name": "node",
-      "description": "Provides domain-specific best practices for Node.js development with TypeScript, covering type stripping, async patterns, error handling, streams, modules, testing, performance, caching, logging, and more. Use when setting up Node.js projects with native TypeScript support, configuring type stripping (--experimental-strip-types), writing Node 22+ TypeScript without a build step, or when the user mentions 'native TypeScript in Node', 'strip types', 'Node 22 TypeScript', '.ts files without compilation', 'ts-node alternative', or needs guidance on error handling, graceful shutdown, flaky tests, profiling, or environment configuration in Node.js. Helps configure tsconfig.json for type stripping, set up package.json scripts, handle module resolution and import extensions, and apply robust patterns across the full Node.js stack.",
+      "description": "Provides domain-specific best practices for Node.js development with TypeScript, covering type stripping, async patterns, error handling, streams, modules, testing, performance, caching, logging, and more. Use when setting up Node.js projects with native TypeScript support, configuring type stripping (--experimental-strip-types), writing TypeScript without a build step on a compatible Node version, or when the user mentions 'native TypeScript in Node', 'strip types', 'Node 22 TypeScript', '.ts files without compilation', 'ts-node alternative', or needs guidance on error handling, graceful shutdown, flaky tests, profiling, or environment configuration in Node.js. Helps configure tsconfig.json for type stripping, set up package.json scripts, handle module resolution and import extensions, and apply robust patterns across the full Node.js stack.",
       "category": "software-engineering",
       "version": "0.1.0",
       "source": {
@@ -1495,7 +1495,7 @@
         "read authorized project files",
         "package installation, project changes, server start, process signals, profiling and load tests require explicit authorization"
       ],
-      "security_review": "MIT Node.js/Fastify instructions and rule references statically reviewed; local configuration claims qualified; process signaling and network exposure gated; no scripts run"
+      "security_review": "MIT Node.js/Fastify instructions and rule references statically reviewed; type-stripping versions checked against current Node.js docs; overbroad NODE_ENV claim qualified; local listeners, package installation, process signals, profiling, and load tests gated; no scripts run"
     },
     {
       "name": "fastify-best-practices",

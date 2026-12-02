@@ -91,9 +91,9 @@ function loadEnv(): Env {
 export const env = loadEnv();
 ```
 
-## Avoid NODE_ENV
+## Avoid Using NODE_ENV as the Only Configuration Switch
 
-`NODE_ENV` is an antipattern. It conflates multiple concerns into a single variable:
+`NODE_ENV` is commonly consumed by Node.js libraries and tooling; it is useful for broad runtime mode. It becomes a poor choice when it controls unrelated application concerns at once:
 
 - **Environment detection** (development vs production vs staging)
 - **Behavior toggling** (verbose logging, debug features)
@@ -103,7 +103,7 @@ export const env = loadEnv();
 This leads to problems:
 
 ```typescript
-// BAD - NODE_ENV conflates concerns
+// Avoid bundling unrelated behavior behind NODE_ENV
 if (process.env.NODE_ENV === 'development') {
   enableDebugLogging();    // logging concern
   disableRateLimiting();   // security concern
@@ -111,7 +111,7 @@ if (process.env.NODE_ENV === 'development') {
 }
 ```
 
-Instead, use explicit environment variables for each concern:
+Use validated, explicit configuration for independently controlled concerns, and preserve NODE_ENV where the runtime or dependencies expect it:
 
 ```typescript
 // GOOD - explicit variables for each concern

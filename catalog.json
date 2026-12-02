@@ -1634,6 +1634,144 @@
         "external reference lookup, package installation, project edits, and browser actions follow user authorization"
       ],
       "security_review": "Apache-2.0 pinned local guide corpus statically reviewed; remote unpinned CLI execution removed; no scripts or executable tools included"
+    },
+    {
+      "name": "playwright-best-practices",
+      "description": "Use when writing Playwright tests, fixing flaky tests, debugging failures, implementing Page Object Model, configuring CI/CD, optimizing performance, mocking APIs, handling authentication or OAuth, testing accessibility (axe-core), file uploads/downloads, date/time mocking, WebSockets, geolocation, permissions, multi-tab/popup flows, mobile/responsive layouts, touch gestures, GraphQL, error handling, offline mode, multi-user collaboration, third-party services (payments, email verification), console error monitoring, global setup/teardown, test annotations (skip, fixme, slow), test tags (@smoke, @fast, @critical, filtering with --grep), project dependencies, security testing (XSS, CSRF, auth), performance budgets (Web Vitals, Lighthouse), iframes, component testing, canvas/WebGL, service workers/PWA, test coverage, i18n/localization, Electron apps, or browser extension testing. Covers E2E, component, API, visual, accessibility, security, Electron, and extension testing.",
+      "category": "code-review-quality-assurance",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "currents-dev/playwright-best-practices-skill",
+        "path": "playwright-best-practices",
+        "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+        "url": "https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
+      ],
+      "security_review": "Full MIT notice retained. Documentation-only Playwright, API, visual, accessibility, security, responsive/mobile, and CI guide bundle; added gates for installs, browser downloads, test scope, and artifact/secret handling. No scripts included."
+    },
+    {
+      "name": "terraform-style-guide",
+      "description": "Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations.",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "hashicorp/agent-skills",
+        "path": "plugins/terraform/skills/terraform-style-guide",
+        "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+        "url": "https://github.com/hashicorp/agent-skills/tree/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-style-guide"
+      },
+      "license": "MPL-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
+      ],
+      "security_review": "HashiCorp style guidance and SECURITY.md statically reviewed; init/provider network access, state access, plan/apply/destroy, and infrastructure changes gated. No commands executed."
+    },
+    {
+      "name": "mongodb-schema-design",
+      "description": "MongoDB schema design patterns and anti-patterns. Use when designing data models, reviewing schemas, migrating from SQL, or troubleshooting performance issues caused by schema problems. Triggers on \"design schema\", \"embed vs reference\", \"MongoDB data model\", \"schema review\", \"unbounded arrays\", \"one-to-many\", \"tree structure\", \"16MB limit\", \"schema validation\", \"JSON Schema\", \"time series\", \"schema migration\", \"polymorphic\", \"TTL\", \"data lifecycle\", \"archive\", \"index explosion\", \"unnecessary indexes\", \"approximation pattern\", \"document versioning\".",
+      "category": "database-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "mongodb/agent-skills",
+        "path": "plugins/mongodb-atlas/skills/mongodb-schema-design",
+        "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+        "url": "https://github.com/mongodb/agent-skills/tree/967cbea1a51e6b9387304e1e88ebf57151207c70/plugins/mongodb-atlas/skills/mongodb-schema-design"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project and database context",
+        "production data access requires task-specific authorization; writes, schema/index changes, migrations, and destructive operations require explicit approval"
+      ],
+      "security_review": "MongoDB schema-design references statically reviewed; seven broken local reference links fixed; automatic MCP read access removed, database access gated, and Atlas tier assumptions scoped."
+    },
+    {
+      "name": "flutter-apply-architecture-best-practices",
+      "description": "Architects a Flutter application using the recommended layered approach (UI, Logic, Data). Use when structuring a new project or refactoring for scalability.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-apply-architecture-best-practices",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-apply-architecture-best-practices"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific metadata removed; package changes and command execution gated; no helper scripts included."
+    },
+    {
+      "name": "flutter-use-http-package",
+      "description": "Use the `http` package to execute GET, POST, PUT, or DELETE requests. Use when you need to fetch from or send data to a REST API.",
+      "category": "software-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-use-http-package",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-use-http-package"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific metadata removed; package changes and command execution gated; no helper scripts included."
+    },
+    {
+      "name": "flutter-implement-json-serialization",
+      "description": "Create model classes with `fromJson` and `toJson` methods using `dart:convert`. Use when manually mapping JSON keys to class properties for simple data structures.",
+      "category": "software-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-implement-json-serialization",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-implement-json-serialization"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify guidance against the versions/platforms installed; runtime behavior not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project changes, package installation, cloud/database access, or test/tool execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific metadata removed; package changes and command execution gated; no helper scripts included."
     }
   ]
 }

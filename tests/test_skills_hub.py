@@ -33,7 +33,7 @@ class SkillsHubTests(unittest.TestCase):
     def test_validate_checks_all_catalogued_skills(self):
         result = run_cli("validate")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("Valid: 73 skills", result.stdout)
+        self.assertIn("Valid: 79 skills", result.stdout)
 
     def test_markdown_link_validator_rejects_broken_and_escaping_paths(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -53,7 +53,7 @@ class SkillsHubTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         catalog = json.loads(result.stdout)
         categories = {entry["category"] for entry in catalog["skills"]}
-        self.assertEqual(len(catalog["skills"]), 73)
+        self.assertEqual(len(catalog["skills"]), 79)
         self.assertTrue({
             "software-engineering", "website-mobile-design", "code-review-quality-assurance",
             "seo-online-visibility", "executive-leadership", "running-growing-business",
@@ -138,7 +138,7 @@ class SkillsHubTests(unittest.TestCase):
             target = Path(temp_dir) / "skills"
             result = run_cli("install", "--all", "--target", str(target))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 73)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 79)
 
     def test_sync_is_dry_run_by_default_and_deduplicates_shared_provider_path(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -148,7 +148,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target),
             )
             self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
-            self.assertIn("73 missing", dry_run.stdout)
+            self.assertIn("79 missing", dry_run.stdout)
             self.assertFalse(target.exists())
 
             applied = run_cli(
@@ -156,7 +156,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target), "--apply",
             )
             self.assertEqual(applied.returncode, 0, applied.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 73)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 79)
             self.assertEqual(applied.stdout.count("Synced to"), 1)
 
     def test_sync_preserves_unmanaged_and_modified_skill_folders(self):
@@ -326,7 +326,7 @@ class SkillsHubTests(unittest.TestCase):
             "azure-kubernetes-app-deploy", "azure-kubernetes-automatic-readiness",
             "systematic-debugging", "test-driven-development", "verification-before-completion",
             "seo-content-brief", "seo-hreflang", "seo-competitor-pages",
-            "aws-cdk", "aws-database", "aws-containers", "aws-sdk-python-usage", "10k-digest", "gdpr-data-mapper", "produce-ai-video", "web-accessibility", "nextjs", "api-and-interface-design", "graphql-schema", "react", "typescript", "docker-build-strategies", "expo-overview", "expo-project-structure", "expo-router", "expo-native-ui", "expo-animation", "expo-ui", "expo-data-fetching", "authoring-github-workflows", "redis-core", "redis-connections", "redis-clustering", "redis-security", "redis-observability", "redis-search", "dart-add-unit-test", "flutter-add-widget-test", "flutter-add-integration-test", "flutter-build-responsive-layout", "flutter-setup-declarative-routing", "node", "fastify-best-practices", "cloud-run-basics", "cloud-build-basics", "google-cicd-pipeline-design", "google-cicd-release-orchestration", "modern-web-guidance"
+            "aws-cdk", "aws-database", "aws-containers", "aws-sdk-python-usage", "10k-digest", "gdpr-data-mapper", "produce-ai-video", "web-accessibility", "nextjs", "api-and-interface-design", "graphql-schema", "react", "typescript", "docker-build-strategies", "expo-overview", "expo-project-structure", "expo-router", "expo-native-ui", "expo-animation", "expo-ui", "expo-data-fetching", "authoring-github-workflows", "redis-core", "redis-connections", "redis-clustering", "redis-security", "redis-observability", "redis-search", "dart-add-unit-test", "flutter-add-widget-test", "flutter-add-integration-test", "flutter-build-responsive-layout", "flutter-setup-declarative-routing", "node", "fastify-best-practices", "cloud-run-basics", "cloud-build-basics", "google-cicd-pipeline-design", "google-cicd-release-orchestration", "modern-web-guidance", "playwright-best-practices", "terraform-style-guide", "mongodb-schema-design", "flutter-apply-architecture-best-practices", "flutter-use-http-package", "flutter-implement-json-serialization"
         })
         for entry in upstream:
             self.assertRegex(entry["source"].get("commit", ""), r"^[0-9a-f]{40}$")

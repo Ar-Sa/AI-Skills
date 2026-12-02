@@ -35,6 +35,24 @@ class SkillsHubTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Valid: 82 skills", result.stdout)
 
+    def test_mcp_capability_catalog_is_reviewed_metadata_and_never_installs(self):
+        result = run_cli("capabilities")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        catalog = json.loads(result.stdout)
+        self.assertGreaterEqual(len(catalog["servers"]), 1)
+        for server in catalog["servers"]:
+            self.assertEqual(server["status"], "candidate-not-installed")
+            self.assertIn("source", server)
+            self.assertIn("permissions", server)
+            self.assertIn("credential_names", server)
+            self.assertNotIn("credentials", server)
+
+    def test_validate_rejects_mcp_catalog_credentials(self):
+        catalog = skills_hub.load_capabilities()
+        catalog["servers"][0]["source"]["credentials"] = {"token": "example-secret"}
+        with self.assertRaisesRegex(skills_hub.HubError, "must not contain credentials"):
+            skills_hub.validate_capabilities(catalog)
+
     def test_markdown_link_validator_rejects_broken_and_escaping_paths(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             library = Path(temp_dir) / "skills"

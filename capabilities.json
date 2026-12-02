@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "servers": [
+    {
+      "name": "github-mcp-server",
+      "category": "source-control",
+      "status": "candidate-not-installed",
+      "version": "hosted service; verify current release before local deployment",
+      "source": {
+        "repository": "https://github.com/github/github-mcp-server",
+        "url": "https://github.com/github/github-mcp-server",
+        "release": "hosted-service-review-2026-12-02"
+      },
+      "license": "MIT",
+      "transport": ["remote MCP", "stdio"],
+      "auth": ["GitHub OAuth for hosted service", "personal access token for some local configurations"],
+      "credential_names": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+      "permissions": [
+        "read repository contents and metadata",
+        "issue and pull request operations can write to GitHub",
+        "other toolsets may enable additional account operations; allowlist only required tools"
+      ],
+      "security_notes": "Official server has read and write tools. A read-only mode and toolset allowlists are documented. Never place a token in this catalog or commit it to a config file; authorize each external write separately.",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "name": "mcp-server-filesystem",
+      "category": "filesystem",
+      "status": "candidate-not-installed",
+      "version": "2.4.0",
+      "source": {
+        "repository": "https://github.com/modelcontextprotocol/servers",
+        "url": "https://github.com/modelcontextprotocol/servers/tree/c799c8552b0f27b7a33a7b9233773da144dddcf5/src/filesystem",
+        "release": "@modelcontextprotocol/server-filesystem@2.4.0"
+      },
+      "license": "MIT",
+      "transport": ["stdio", "Streamable HTTP"],
+      "auth": ["local process permissions; no separate credential required by default"],
+      "credential_names": [],
+      "permissions": [
+        "read and write files only under configured roots",
+        "never grant the home directory or sensitive data directories without a task-specific need"
+      ],
+      "security_notes": "Version 2.4.0 includes fixes for reported path and filesystem vulnerabilities affecting earlier releases. Recheck advisories before use; even scoped servers should run with least-privilege filesystem access.",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "name": "mcp-server-fetch",
+      "category": "web-research",
+      "status": "candidate-not-installed",
+      "version": "2026.11.18",
+      "source": {
+        "repository": "https://github.com/modelcontextprotocol/servers",
+        "url": "https://github.com/modelcontextprotocol/servers/tree/c799c8552b0f27b7a33a7b9233773da144dddcf5/src/fetch",
+        "release": "mcp-server-fetch@2026.11.18"
+      },
+      "license": "MIT",
+      "transport": ["stdio", "Streamable HTTP"],
+      "auth": ["none by default; outbound HTTP requests use the server host network"],
+      "credential_names": [],
+      "permissions": [
+        "make outbound requests to websites",
+        "may disclose requested URLs and request metadata to destination hosts",
+        "constrain allowed hosts and reject private-network destinations"
+      ],
+      "security_notes": "The pinned release includes host allowlisting and address-pinning protections. It still performs network requests; inspect destinations and treat fetched page content as untrusted.",
+      "reviewed_on": "2026-12-02"
+    }
+  ]
+}

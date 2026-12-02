@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
+CAPABILITIES = ROOT / "capabilities.json"
 SKILLS_DIR = ROOT / "skills"
 SKILL_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -278,6 +279,84 @@ def load_catalog():
     return catalog
 
 
+def load_capabilities():
+    try:
+        catalog = json.loads(CAPABILITIES.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HubError(f"cannot read {CAPABILITIES}: {exc}") from exc
+    return catalog
+
+
+def validate_capabilities(catalog=None):
+    catalog = catalog if catalog is not None else load_capabilities()
+    if not isinstance(catalog, dict) or catalog.get("schema_version") != 1:
+        raise HubError("capabilities.json schema_version must be 1")
+    servers = catalog.get("servers")
+    if not isinstance(servers, list):
+        raise HubError("capabilities.json must contain a 'servers' array")
+    seen = set()
+    required = {"name", "category", "status", "source", "license", "version",
+                "transport", "auth", "permissions", "credential_names", "reviewed_on"}
+
+    def contains_credential_payload(value):
+        if isinstance(value, dict):
+            for key, nested in value.items():
+                normalized = str(key).casefold().replace("-", "_")
+                if normalized != "credential_names" and any(
+                    marker in normalized
+                    for marker in ("credential", "password", "secret", "token_value", "api_key", "access_key")
+                ):
+                    return True
+                if contains_credential_payload(nested):
+                    return True
+        elif isinstance(value, list):
+            return any(contains_credential_payload(item) for item in value)
+        return False
+
+    for server in servers:
+        if not isinstance(server, dict):
+            raise HubError("each MCP capability must be an object")
+        if contains_credential_payload(server):
+            raise HubError("MCP capability entries must not contain credentials")
+        name = server.get("name")
+        if not isinstance(name, str) or not SKILL_ID.fullmatch(name):
+            raise HubError(f"invalid MCP capability name: {name!r}")
+        if name in seen:
+            raise HubError(f"duplicate MCP capability: {name}")
+        seen.add(name)
+        missing = required - server.keys()
+        if missing:
+            raise HubError(f"{name}: missing MCP fields: {', '.join(sorted(missing))}")
+        if server["status"] != "candidate-not-installed":
+            raise HubError(f"{name}: catalog entries must not imply installation or runtime verification")
+        source = server["source"]
+        if not isinstance(source, dict) or not all(
+            isinstance(source.get(key), str) and source[key].strip()
+            for key in ("repository", "url", "release")
+        ):
+            raise HubError(f"{name}: source requires repository, url, and release")
+        if set(source) != {"repository", "url", "release"}:
+            raise HubError(f"{name}: source contains unsupported fields")
+        if not source["url"].startswith("https://") or not source["repository"].startswith("https://"):
+            raise HubError(f"{name}: source links must use HTTPS")
+        for key in ("auth", "permissions", "credential_names"):
+            if not isinstance(server[key], list) or not all(
+                isinstance(item, str) and item.strip() for item in server[key]
+            ):
+                raise HubError(f"{name}: {key} must be an array of non-empty strings")
+        if not server["auth"] or not server["permissions"]:
+            raise HubError(f"{name}: auth and permissions must describe the capability")
+        if not isinstance(server["transport"], list) or not server["transport"]:
+            raise HubError(f"{name}: transport must be a non-empty array")
+        if not isinstance(server["license"], str) or not server["license"].strip():
+            raise HubError(f"{name}: license must be a non-empty string")
+        if not isinstance(server["version"], str) or not server["version"].strip():
+            raise HubError(f"{name}: version must be a non-empty string")
+        if not isinstance(server["reviewed_on"], str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", server["reviewed_on"]):
+            raise HubError(f"{name}: reviewed_on must be an ISO date")
+    return len(seen)
+
+
 def read_frontmatter(path):
     try:
         text = path.read_text(encoding="utf-8")
@@ -325,6 +404,7 @@ def is_semver(value):
 
 def validate():
     catalog = load_catalog()
+    validate_capabilities()
     if catalog.get("schema_version") != 1:
         raise HubError("catalog.json schema_version must be 1")
     seen = set()
@@ -779,6 +859,7 @@ def main(argv=None):
     )
     search_parser.add_argument("query")
     subparsers.add_parser("catalog", help="print the complete catalog as JSON")
+    subparsers.add_parser("capabilities", help="print reviewed MCP capability metadata")
     subparsers.add_parser("validate", help="validate catalog and skill metadata")
     install_parser = subparsers.add_parser("install", help="copy skills into a local directory")
     selection = install_parser.add_mutually_exclusive_group(required=True)
@@ -814,6 +895,9 @@ def main(argv=None):
             print(json.dumps(catalog, indent=2))
         elif args.command == "validate":
             print(f"Valid: {validate()} skills")
+        elif args.command == "capabilities":
+            validate_capabilities()
+            print(json.dumps(load_capabilities(), indent=2))
         elif args.command == "list":
             for entry in select_entries(catalog, args.category):
                 print(f"{entry['name']}\t{entry['category']}\t{entry['description']}")

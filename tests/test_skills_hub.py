@@ -33,7 +33,7 @@ class SkillsHubTests(unittest.TestCase):
     def test_validate_checks_all_catalogued_skills(self):
         result = run_cli("validate")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("Valid: 82 skills", result.stdout)
+        self.assertIn("Valid: 83 skills", result.stdout)
 
     def test_mcp_capability_catalog_is_reviewed_metadata_and_never_installs(self):
         result = run_cli("capabilities")
@@ -71,7 +71,7 @@ class SkillsHubTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         catalog = json.loads(result.stdout)
         categories = {entry["category"] for entry in catalog["skills"]}
-        self.assertEqual(len(catalog["skills"]), 82)
+        self.assertEqual(len(catalog["skills"]), 83)
         self.assertTrue({
             "software-engineering", "website-mobile-design", "code-review-quality-assurance",
             "seo-online-visibility", "executive-leadership", "running-growing-business",
@@ -156,7 +156,7 @@ class SkillsHubTests(unittest.TestCase):
             target = Path(temp_dir) / "skills"
             result = run_cli("install", "--all", "--target", str(target))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 82)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 83)
 
     def test_sync_is_dry_run_by_default_and_deduplicates_shared_provider_path(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -166,7 +166,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target),
             )
             self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
-            self.assertIn("82 missing", dry_run.stdout)
+            self.assertIn("83 missing", dry_run.stdout)
             self.assertFalse(target.exists())
 
             applied = run_cli(
@@ -174,7 +174,7 @@ class SkillsHubTests(unittest.TestCase):
                 "--target", str(target), "--apply",
             )
             self.assertEqual(applied.returncode, 0, applied.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 82)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 83)
             self.assertEqual(applied.stdout.count("Synced to"), 1)
 
     def test_sync_preserves_unmanaged_and_modified_skill_folders(self):
@@ -340,7 +340,7 @@ class SkillsHubTests(unittest.TestCase):
         catalog = json.loads(result.stdout)
         upstream = [entry for entry in catalog["skills"] if entry["source"]["type"] == "upstream"]
         self.assertEqual({entry["name"] for entry in upstream}, {
-            "mcp-builder", "frontend-design", "webapp-testing", "skill-creator", "supabase-postgres-best-practices", "azure-kubernetes",
+            "mcp-builder", "frontend-design", "webapp-testing", "skill-creator", "supabase-postgres-best-practices", "azure-kubernetes", "fastapi",
             "azure-kubernetes-app-deploy", "azure-kubernetes-automatic-readiness",
             "systematic-debugging", "test-driven-development", "verification-before-completion",
             "seo-content-brief", "seo-hreflang", "seo-competitor-pages",

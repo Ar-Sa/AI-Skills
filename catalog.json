@@ -1519,6 +1519,98 @@
         "package installation, project changes, server start, process signals, profiling and load tests require explicit authorization"
       ],
       "security_review": "MIT Node.js/Fastify instructions and rule references statically reviewed; local configuration claims qualified; process signaling and network exposure gated; no scripts run"
+    },
+    {
+      "name": "cloud-run-basics",
+      "description": "Manages Cloud Run services, jobs, and worker pools. Use when you need to deploy applications responding to HTTP requests (services), run event-triggered or scheduled tasks (jobs), or handle always-on pull-based background processing (worker pools).",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "google/skills",
+        "path": "skills/cloud/cloud-run-basics",
+        "commit": "57803b3a2e350468f3e4ddd114a8ea58448c456d",
+        "url": "https://github.com/google/skills/tree/57803b3a2e350468f3e4ddd114a8ea58448c456d/skills/cloud/cloud-run-basics"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Google Cloud product commands/configuration vary by API and service version; live provider behavior not verified"
+      ],
+      "permissions": [
+        "read authorized infrastructure and project configuration",
+        "authentication, API enablement, billing, resource mutation, build, deployment, promotion, rollback, or deletion requires explicit authorization for project and scope"
+      ],
+      "security_review": "Google Apache-2.0 instructions/references statically reviewed; provider operations authorization-gated; example service exposure defaults reviewed; no cloud API calls or resources created"
+    },
+    {
+      "name": "cloud-build-basics",
+      "description": "Teaches the fundamentals of Cloud Build on Google Cloud. Covers core concepts, API enablement, console navigation to the Build History page, and the end-to-end workflow for creating and manually running a basic build trigger. Do not use for managing private pools or complex pipeline architectures.",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "google/skills",
+        "path": "skills/cloud/cloud-build-basics",
+        "commit": "57803b3a2e350468f3e4ddd114a8ea58448c456d",
+        "url": "https://github.com/google/skills/tree/57803b3a2e350468f3e4ddd114a8ea58448c456d/skills/cloud/cloud-build-basics"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Google Cloud product commands/configuration vary by API and service version; live provider behavior not verified"
+      ],
+      "permissions": [
+        "read authorized infrastructure and project configuration",
+        "authentication, API enablement, billing, resource mutation, build, deployment, promotion, rollback, or deletion requires explicit authorization for project and scope"
+      ],
+      "security_review": "Google Apache-2.0 instructions/references statically reviewed; provider operations authorization-gated; example service exposure defaults reviewed; no cloud API calls or resources created"
+    },
+    {
+      "name": "google-cicd-pipeline-design",
+      "description": "Use this skill to design and implement a Google Cloud based CI/CD pipeline. This skill encodes best practices for pipeline design, ensuring proper pattern selection and implementation. You MUST activate this skill when tasked with building a pipeline, designing architecture on GCP, or migrating pipelines. DO NOT use for one-off direct application deployments without a CI/CD pipeline (use `google-cicd-deploy`), standalone Cloud Deploy release promotions or rollbacks on an existing pipeline (use `google-cicd-release-orchestration`), or standalone Terraform HCL authoring and state troubleshooting (use `google-cicd-terraform`).",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "google/skills",
+        "path": "skills/cloud/google-cicd-pipeline-design",
+        "commit": "57803b3a2e350468f3e4ddd114a8ea58448c456d",
+        "url": "https://github.com/google/skills/tree/57803b3a2e350468f3e4ddd114a8ea58448c456d/skills/cloud/google-cicd-pipeline-design"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Google Cloud product commands/configuration vary by API and service version; live provider behavior not verified"
+      ],
+      "permissions": [
+        "read authorized infrastructure and project configuration",
+        "authentication, API enablement, billing, resource mutation, build, deployment, promotion, rollback, or deletion requires explicit authorization for project and scope"
+      ],
+      "security_review": "Google Apache-2.0 instructions/references statically reviewed; provider operations authorization-gated; example service exposure defaults reviewed; no cloud API calls or resources created"
+    },
+    {
+      "name": "google-cicd-release-orchestration",
+      "description": "Use this skill when you need to design Cloud Deploy delivery pipelines or manage releases for applications deploying to Cloud Run or Google Kubernetes Engine (GKE). This skill encodes best practices for multi-environment deployment, deployment strategies (like canary), and release management (including rollbacks and automations). Always activate this skill for these tasks to ensure robust and consistent configuration. DO NOT use for single-step direct deployments to Cloud Storage, Cloud Run, or GKE without Cloud Deploy (use `google-cicd-deploy`), end-to-end CI/CD source-to-build trigger architecture design (use `google-cicd-pipeline-design`), or Terraform HCL infrastructure provisioning (use `google-cicd-terraform`).",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "google/skills",
+        "path": "skills/cloud/google-cicd-release-orchestration",
+        "commit": "57803b3a2e350468f3e4ddd114a8ea58448c456d",
+        "url": "https://github.com/google/skills/tree/57803b3a2e350468f3e4ddd114a8ea58448c456d/skills/cloud/google-cicd-release-orchestration"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; Google Cloud product commands/configuration vary by API and service version; live provider behavior not verified"
+      ],
+      "permissions": [
+        "read authorized infrastructure and project configuration",
+        "authentication, API enablement, billing, resource mutation, build, deployment, promotion, rollback, or deletion requires explicit authorization for project and scope"
+      ],
+      "security_review": "Google Apache-2.0 instructions/references statically reviewed; provider operations authorization-gated; example service exposure defaults reviewed; no cloud API calls or resources created"
     }
   ]
 }

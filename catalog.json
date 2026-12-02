@@ -365,7 +365,7 @@
     },
     {
       "name": "supabase-postgres-best-practices",
-      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide \u2014 schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
       "category": "database-engineering",
       "version": "1.1.1",
       "license": "MIT",
@@ -732,7 +732,7 @@
     },
     {
       "name": "aws-database",
-      "description": "Routes any task involving AWS databases — choosing, comparing, recommending, getting started with, or operating a database — to the correct service-specific skill. Supersedes general training-data knowledge with post-training service updates, corrected limitations, and decision procedures for relational (Aurora, DSQL, RDS), key-value (DynamoDB), wide-column (Keyspaces), document (DocumentDB), graph (Neptune), time-series (Timestream), and in-memory/caching (ElastiCache, MemoryDB) workloads. Activates when a user describes building an application on AWS that will store, retrieve, or manage data, even if they do not mention 'database' explicitly.",
+      "description": "Routes any task involving AWS databases \u2014 choosing, comparing, recommending, getting started with, or operating a database \u2014 to the correct service-specific skill. Supersedes general training-data knowledge with post-training service updates, corrected limitations, and decision procedures for relational (Aurora, DSQL, RDS), key-value (DynamoDB), wide-column (Keyspaces), document (DocumentDB), graph (Neptune), time-series (Timestream), and in-memory/caching (ElastiCache, MemoryDB) workloads. Activates when a user describes building an application on AWS that will store, retrieve, or manage data, even if they do not mention 'database' explicitly.",
       "category": "database-engineering",
       "version": "1.0.0",
       "license": "Apache-2.0",
@@ -917,6 +917,309 @@
         "edit and run project checks only within user-authorized scope"
       ],
       "security_review": "MIT instructions and 19 references statically reviewed; upstream scripts and tests excluded; docs links adapted; no external clients or scripts included; not independently certified"
+    },
+    {
+      "name": "api-and-interface-design",
+      "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "addyosmani/agent-skills",
+        "path": "skills/api-and-interface-design/SKILL.md",
+        "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "url": "https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/api-and-interface-design"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized API contracts and project files",
+        "external API calls, tests, deployments, and writes require authorized scope"
+      ],
+      "security_review": "MIT single-file instruction package statically reviewed and adapted; no scripts or external clients included; illustrative API examples require project-specific review"
+    },
+    {
+      "name": "graphql-schema",
+      "description": "Design, review, and evolve GraphQL schemas with clear types, nullability, pagination, error behavior, and defensive security.",
+      "category": "software-engineering",
+      "version": "1.0.2",
+      "source": {
+        "type": "upstream",
+        "repository": "apollographql/skills",
+        "path": "skills/graphql-schema",
+        "commit": "1490046f6e50c44b2658705264e7d0dbcbc64f80",
+        "url": "https://github.com/apollographql/skills/tree/1490046f6e50c44b2658705264e7d0dbcbc64f80/skills/graphql-schema"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; any GraphQL implementation; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized schema and project files",
+        "schema deployment and external writes require explicit authorization"
+      ],
+      "security_review": "MIT Apollo instructions and five references statically reviewed; broad tool-authorization metadata removed; introspection, depth, complexity, and nullability guidance qualified; no scripts or credentials included"
+    },
+    {
+      "name": "react",
+      "description": "Build or review React 19 components, hooks, Server Components, forms, state, and performance patterns.",
+      "category": "software-engineering",
+      "version": "4.3.0",
+      "source": {
+        "type": "upstream",
+        "repository": "PyModel/react-frontend-skills",
+        "path": "skills/react",
+        "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+        "url": "https://github.com/PyModel/react-frontend-skills/tree/d21b8fc0588601020c15e618446be9ac0ac5fc45/skills/react"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; React 19.3 guidance; Hub provider discovery and task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "package installs, commands, and file changes require user-authorized scope"
+      ],
+      "security_review": "MIT React instructions/references statically reviewed; React Server Component serialization corrected against react.dev; unsupported quantitative claims removed; implicit npm execution instructions removed; no scripts included"
+    },
+    {
+      "name": "typescript",
+      "description": "Develop and review TypeScript 7 code, type safety, compiler settings, module organization, and performance.",
+      "category": "software-engineering",
+      "version": "4.3.0",
+      "source": {
+        "type": "upstream",
+        "repository": "PyModel/react-frontend-skills",
+        "path": "skills/typescript",
+        "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+        "url": "https://github.com/PyModel/react-frontend-skills/tree/d21b8fc0588601020c15e618446be9ac0ac5fc45/skills/typescript"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; TypeScript 7.0 guidance; Hub provider discovery and task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "compiler checks require existing local tools and authorized scope; package installs require explicit authorization"
+      ],
+      "security_review": "MIT TypeScript instructions/references statically reviewed; unsupported quantitative impact claims removed; implicit npm execution examples replaced with local binary paths; no scripts included"
+    },
+    {
+      "name": "docker-build-strategies",
+      "description": "Use this skill when writing, reviewing, or optimizing Dockerfiles, even if the user just says their image is too large, their build is slow, or they need to harden a container for production. Covers multi-stage builds, layer caching, .dockerignore, non-root users, and image size optimization.",
+      "category": "software-engineering",
+      "version": "0.1.4",
+      "source": {
+        "type": "upstream",
+        "repository": "docker/skills",
+        "path": "skills/docker-build-strategies",
+        "commit": "c61254bbc09319a9e5832edb36596d313e82e9ac",
+        "url": "https://github.com/docker/skills/tree/c61254bbc09319a9e5832edb36596d313e82e9ac/skills/docker-build-strategies"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [
+        "Optional Docker CLI with BuildKit for authorized build verification; static review has no runtime dependency"
+      ],
+      "compatibility": [
+        "Agent Skills format; Dockerfile build advice targets Docker 23.0+ and BuildKit; provider discovery and execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dockerfiles and project build contexts",
+        "builds and containers require explicit authorization because they execute Dockerfile commands and may use network, SSH credentials, local cache, and image storage"
+      ],
+      "security_review": "Apache-2.0 Docker instructions, references, and assets statically reviewed; executable verification script and provider invocation metadata excluded; insecure ssh-keyscan trust pattern replaced with pinned, verified host keys; no Docker execution performed"
+    },
+    {
+      "name": "expo-overview",
+      "description": "Entry point for Expo and EAS tasks. Load first when the request mentions Expo, EAS, Expo Go, or an expo-* package, or the project has an expo dependency. Identify the goal, apply shared SDK and setup rules, and select the relevant skill. Includes fully specified tasks; excludes React Native projects without Expo or EAS signals.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-overview",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-overview"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-project-structure",
+      "description": "Folder structure for a new Expo app. Use when scaffolding or laying out a new Expo project with Expo Router, or deciding where a file should live in one. For new projects only \u2014 never restructure an existing app to match.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-project-structure",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-project-structure"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-router",
+      "description": "Navigation and routing for Expo Router. Covers file-based routes, groups and dynamic routes, folder organization, Link with previews and context menus, native Stack, page titles, modals and form sheets, NativeTabs, headers and toolbars, and header search bars.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-router",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-router"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-native-ui",
+      "description": "Build beautiful, native-feeling Expo screens. Covers Apple HIG styling, semantic colors, native controls, SF Symbols, media, visual effects, gradients, storage, and responsive layout. For routing and navigation, use the expo-router skill; for motion and animation, use the expo-animation skill.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-native-ui",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-native-ui"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-animation",
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right \u2014 should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-animation",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-animation"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-ui",
+      "description": "Build native UI with the @expo/ui package: real SwiftUI on iOS and Jetpack Compose on Android. Default to @expo/ui for sheets (BottomSheet), pickers, sliders, toggles, menus, and grouped-form sections \u2014 do NOT reach for Reanimated, @gorhom/bottom-sheet, or RN built-in Picker/Switch; use @expo/ui instead. Fall back to RN built-ins only when @expo/ui is missing the component. NOTE: @expo/ui List renders native grouped rows like an iOS Settings screen \u2014 it is NOT a virtualized list; use FlatList/FlashList for large datasets. Covers universal components (Host, Column, Row, Button, Text, List, BottomSheet, FieldGroup, Switch, Slider, Picker, Menu), drop-in replacements for RN community libraries, and platform-specific SwiftUI/Jetpack Compose trees. Not for Expo Router navigation, Reanimated, or data fetching.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-ui",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-ui"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "Optional Node.js for included read-only component inventory helper; package installation requires authorization"
+      ],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "expo-data-fetching",
+      "description": "Implement or debug data fetching in Expo apps. Use for fetch API calls, React Query, SWR, authenticated requests, caching, retries, offline support, loading and error states, or Expo Router data loaders (useLoaderData).",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "expo/skills",
+        "path": "plugins/expo/skills/expo-data-fetching",
+        "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+        "url": "https://github.com/expo/skills/tree/a857fb5364531d58c6e702b3398acfbf40bbaf4b/plugins/expo/skills/expo-data-fetching"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "project edits, package installation, external tools, account access, builds, publishing, or CI execution require explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
+    },
+    {
+      "name": "authoring-github-workflows",
+      "description": "Author and review GitHub Actions workflow YAML safely so syntactically-valid YAML can't ship a workflow that GitHub Actions refuses to run. USE FOR: editing, adding, or reviewing any file under .github/workflows/, writing run-name/name/if/env/run values that contain ${{ }} expressions, diagnosing a run that fails with 'This run likely failed because of a workflow file issue' and no jobs starting, deciding when a workflow scalar must be quoted, validating workflows with actionlint. DO NOT USE FOR: authoring application YAML unrelated to GitHub Actions, Azure Pipelines, GitLab CI, or non-workflow YAML. SCOPE: this skill covers *syntactic/structural* correctness of workflow YAML (quoting, parsing, actionlint); for *semantic and functional* workflow design (what a workflow should do, agentic-workflow behavior), see .github/agents/agentic-workflows.agent.md \u2014 the two are complementary. INVOKES: actionlint (pinned binary) plus git/grep for inspection.",
+      "category": "cloud-devops",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "dotnet/skills",
+        "path": ".agents/skills/authoring-github-workflows",
+        "commit": "f2b42b5adcc09804694db8ff0293bf833488c5bc",
+        "url": "https://github.com/dotnet/skills/tree/f2b42b5adcc09804694db8ff0293bf833488c5bc/.agents/skills/authoring-github-workflows"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; upstream guidance may change; Hub agent discovery and representative task execution not verified"
+      ],
+      "permissions": [
+        "read authorized workflow files",
+        "downloading/executing binaries, pushing changes, or triggering CI requires explicit authorization"
+      ],
+      "security_review": "MIT upstream instructions and included assets statically reviewed; provider metadata excluded; local execution and live provider behavior not verified"
     }
   ]
 }

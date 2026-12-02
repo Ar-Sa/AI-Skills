@@ -1,10 +1,10 @@
-# AI Skills
+# AI Skills Hub
 
-A portable, curated library of task-specific instructions for AI agents. Skills use the [Agent Skills](https://agentskills.io/) directory format; the included Python CLI can search, validate, and install them into a local skills directory without third-party dependencies.
+A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 37 skills: 19 original workflows and eighteen vetted upstream skills with pinned commits, per-skill licenses, and provenance.
 
 ## Quick start
 
-Requires Python 3.9 or newer. From a checkout:
+Requires Python 3.9 or newer and no Python packages. From a checkout:
 
 ```sh
 python3 tools/skills_hub.py list
@@ -13,41 +13,54 @@ python3 tools/skills_hub.py validate
 python3 tools/skills_hub.py install --skill code-review
 ```
 
-By default, installation copies a skill into `~/.agents/skills/`. Choose another destination with `--target`; install all catalogued skills with `--all`. Existing destination skill folders are never overwritten. Review a skill before enabling it in an agent, and only install skills from sources you trust.
+By default, installation copies skills into `~/.agents/skills/`. Install one or more selected skills with repeated `--skill`, or the full catalog with `--all`. Existing skill folders are never overwritten. The hub records file hashes in `.skills-hub-manifest.json`; `uninstall` removes only unchanged folders it installed and preserves modified skills.
 
-The CLI manages files only. It does not configure or claim verified discovery by Codex, Claude Code, Freebuff, Muse, Ollama-based agents, or other providers. Provider discovery, Mac-specific integration, upstream skill research, and real-agent execution have not yet been verified.
+```sh
+python3 tools/skills_hub.py install --all
+python3 tools/skills_hub.py uninstall --skill seo
+python3 tools/skills_hub.py update --skill code-review
+python3 tools/skills_hub.py rollback --skill code-review
+```
 
-## What is included
+The CLI manages skill files. It does not configure provider-specific folders or claim that Codex, Claude Code, Freebuff, Muse, Ollama-based agents, or any other agent discovers or executes a skill. See the [compatibility status](docs/COMPATIBILITY.md) and test the exact agent version before relying on discovery.
 
-- `skills/`: original, modular skills covering each initial requested category.
-- `catalog.json`: machine-readable skill metadata and compatibility/security status.
-- `tools/skills_hub.py`: standard-library-only list, search, validate, catalog, and install commands.
-- `tests/`: focused tests for catalog validation and safe installation behavior.
+## Contents
 
-All current skills are original, instruction-only content. They do not bundle third-party scripts, MCP servers, external services, or credentials. Investment, compliance, security, and publishing skills include explicit verification and authorization boundaries.
+- `skills/`: modular skills across the requested domains. Third-party skills retain their own license, source commit, and upstream notice; see [upstream research](docs/UPSTREAM_RESEARCH.md).
+- `catalog.json`: searchable metadata for category, version, provenance, license, dependencies, compatibility, permissions, and security review.
+- `tools/skills_hub.py`: standard-library CLI for listing, searching, validation, installation, and safe removal.
+- `tests/`: installer and catalog tests.
+- `.github/workflows/validate.yml`: catalog validation, tests, and secret scanning.
+
+Optional scripts inside upstream skills are not installed as dependencies or executed by the hub. `mcp-builder` evaluation can launch an MCP server and call the Anthropic API. `webapp-testing` can launch user-supplied shell commands and automate local pages. `skill-creator` evaluation invokes Claude CLI, may incur usage charges, writes temporary project files, and its review viewer can stop a process on its port. Inspect and authorize any effects before use.
 
 ## Commands
 
 ```sh
-python3 tools/skills_hub.py catalog                 # print catalog JSON
-python3 tools/skills_hub.py list --category seo     # filter by category
-python3 tools/skills_hub.py search "customer churn" # search skill names, metadata, and instructions
-python3 tools/skills_hub.py validate                # check catalog and skill metadata
-python3 tools/skills_hub.py install --all --target ./installed-skills
+python3 tools/skills_hub.py catalog
+python3 tools/skills_hub.py list --category software-engineering
+python3 tools/skills_hub.py search "customer churn"
+python3 tools/skills_hub.py validate
+python3 tools/skills_hub.py install --skill seo --skill code-review --target ./skills
+python3 tools/skills_hub.py install --category software-engineering
+python3 tools/skills_hub.py install --all --target ./skills
+python3 tools/skills_hub.py update --all
+python3 tools/skills_hub.py rollback --skill code-review
+python3 tools/skills_hub.py uninstall --skill seo --target ./skills
+python3 tools/skills_hub.py uninstall --all --target ./skills
 ```
 
-Run the test suite with:
+Run validation and tests:
 
 ```sh
+python3 tools/skills_hub.py validate
 python3 -m unittest discover -s tests -v
 ```
 
-## Add a skill
+## Contributing and licensing
 
-Create `skills/<kebab-case-name>/SKILL.md` with YAML frontmatter containing a `name` and concise `description`, followed by useful task instructions. Add a matching entry to `catalog.json` with its category, version, provenance, license, dependencies, compatibility, permissions, and review status. Keep instructions scoped and actionable; don't include secrets or claim a capability that has not been tested. Run `python3 tools/skills_hub.py validate` and the unit tests before submitting.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Original content is MIT licensed. Upstream skills remain governed by their individual licenses; do not assume the repository MIT license replaces those terms. No credentials, account settings, or local configuration belong here.
 
-## License and roadmap
+## Current limits
 
-Original repository content is licensed under MIT; the license of every future third-party skill must be recorded individually and its redistribution terms checked before inclusion. No third-party skills have been imported.
-
-This is a tested starter library, not a completed universal integration. Local agent discovery, synchronization/adapters, rollback/update management, CI security and license automation, and the remaining acceptance evidence still need implementation and platform-specific verification. Never publish credentials, private skills, or local configuration.
+This is an active foundation, not a finished universal ecosystem. Local installation is verified; agent discovery and execution are not. `update` refreshes from this checkout’s catalog and retains one rollback snapshot per skill in `.skills-hub-backups`; it refuses locally modified skills and a second update until rollback consumes that snapshot. Upstream update checks, multi-agent synchronization, provider-specific adapters, and end-to-end skill behavior evaluation remain on the work list. Compatibility claims stay unverified until tested with the actual agent and installed version.

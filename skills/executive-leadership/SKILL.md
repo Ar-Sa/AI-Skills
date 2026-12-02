@@ -1,6 +1,7 @@
 ---
 name: executive-leadership
 description: Structure executive decisions, strategy, communication, and organizational priorities.
+license: MIT
 ---
 
 # Executive leadership

@@ -1,6 +1,7 @@
 ---
 name: application-security
 description: Identify and remediate application, API, cloud, and supply-chain security risks defensively.
+license: MIT
 ---
 
 # Defensive application security

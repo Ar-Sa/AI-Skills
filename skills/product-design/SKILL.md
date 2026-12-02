@@ -1,6 +1,7 @@
 ---
 name: product-design
 description: Plan, critique, or improve responsive websites, mobile apps, and product user experiences.
+license: MIT
 ---
 
 # Product and interface design

@@ -1,6 +1,7 @@
 ---
 name: compliance
 description: Map privacy, AI, accessibility, and security obligations into evidence-backed compliance work.
+license: MIT
 ---
 
 # Compliance and governance

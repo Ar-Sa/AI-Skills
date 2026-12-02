@@ -1,6 +1,7 @@
 ---
 name: business-operations
 description: Improve business processes, SaaS operations, product delivery, customer retention, churn, and unit economics.
+license: MIT
 ---
 
 # Business operations

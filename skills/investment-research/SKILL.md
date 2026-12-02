@@ -1,6 +1,7 @@
 ---
 name: investment-research
 description: Analyze public-market investments using verified data, explicit assumptions, and risk scenarios.
+license: MIT
 ---
 
 # Investment research

@@ -1,6 +1,7 @@
 ---
 name: entrepreneurship
 description: Generate and validate business ideas, customer problems, markets, and MVP experiments.
+license: MIT
 ---
 
 # Entrepreneurship and idea validation

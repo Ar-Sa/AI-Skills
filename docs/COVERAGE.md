@@ -1,0 +1,26 @@
+# Coverage and acquisition backlog
+
+Inventory snapshot: 2026-12-02. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
+
+| Area | Current coverage | Highest-priority gaps |
+| --- | --- | --- |
+| Software engineering | Partial: general engineering, system design, database/Postgres, cloud/DevOps, AWS CDK/database/container/SDK, AI/MCP, debugging, TDD | Focused JavaScript/TypeScript, Node/React/Next.js, API design, Redis, Docker, GCP, CI/CD, dependency and performance maintenance |
+| Website and mobile design | Partial: product/frontend design, mobile application development | Design systems, research and usability tests, conversion/onboarding, React Native/Expo/Flutter depth, visual regression, accessibility |
+| Code review and QA | Partial: code review, general testing, Playwright web testing, verification | API/database/mobile/accessibility/security/load tests, performance and memory analysis, bulk PR/release readiness |
+| SEO and visibility | Partial: general SEO, content briefs, international SEO, and comparison pages | Technical/local/international/programmatic SEO, keyword/backlink workflows, Search Console, structured data/indexing, AI search visibility |
+| Executive leadership | Partial: general executive leadership | Hiring, delegation, fundraising, board reporting, crisis management, detailed financial planning |
+| Business operations | Partial: general operations | Sales/CRM, pricing, cash flow, financial models, customer success, automation and KPI workflows |
+| Entrepreneurship | Partial: idea generation and validation | TAM/SAM/SOM, customer discovery, feasibility, competitor analysis, MVP and go-to-market detail |
+| Investment research | Partial: research and analysis | Statement analysis, DCF, technical/quant, portfolios, ETFs/dividends, backtesting, timestamped data adapters |
+| Marketing and growth | Partial: general growth and social content | Paid ads, email, affiliate/referral, attribution, analytics and channel-specific campaign skills |
+| Security | Partial: application security and AKS safeguards | Cloud/API/database/identity security, incident response, privacy, threat modeling, AI-agent security |
+| Legal and compliance | Partial: general compliance | Control-specific GDPR/CCPA, SOC 2/ISO/NIST/PCI/HIPAA, EU AI Act, evidence collection and update process |
+| Video and multimedia | Partial: video production | Tool-aware generation/rendering, editing/FFmpeg, audio, subtitles, and character consistency |
+| Social publishing | Partial: general social media growth | Platform-specific analytics/publishing adapters and verified execution paths |
+
+## Acquisition order
+
+1. Search active, popular upstream repositories for permissively licensed, focused skills. Check licenses at the skill scope, pin immutable commits, preserve notices, inspect all supporting files, and document execution or billing risks.
+2. Prefer high-coverage gaps that can be filled by upstream sources, including focused coding, testing, SEO, and cloud skills. Do not import a source with unclear redistribution rights (for example, the reviewed Vercel skills collection remains on hold pending a clear license file).
+3. Create or improve an original skill only when a focused, useful skill is absent or upstream terms are unclear. Keep source links and licensing status visible, and do not make claims of runtime quality before representative verification.
+4. Keep provider integrations and external APIs in separate adapters/capability metadata; do not put credentials or private configuration in this repository.

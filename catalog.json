@@ -6,11 +6,19 @@
       "description": "Design, implement, debug, or improve application code and software architecture.",
       "category": "software-engineering",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read repository files", "edit only when authorized"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read repository files",
+        "edit only when authorized"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -18,11 +26,18 @@
       "description": "Plan, critique, or improve responsive websites, mobile apps, and product user experiences.",
       "category": "website-mobile-design",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read supplied product context"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied product context"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -30,11 +45,18 @@
       "description": "Review code changes for correctness, regressions, security, maintainability, and test gaps.",
       "category": "code-review-quality-assurance",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read authorized code and diffs"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized code and diffs"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -42,11 +64,18 @@
       "description": "Audit and improve a website's technical SEO, discoverability, and search-focused content.",
       "category": "seo-online-visibility",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read supplied website and analytics evidence"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied website and analytics evidence"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -54,11 +83,18 @@
       "description": "Structure executive decisions, strategy, communication, and organizational priorities.",
       "category": "executive-leadership",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["use only information authorized for the task"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "use only information authorized for the task"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -66,11 +102,18 @@
       "description": "Improve business processes, SaaS operations, product delivery, customer retention, churn, and unit economics.",
       "category": "running-growing-business",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["use only business data authorized for the task"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "use only business data authorized for the task"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -78,11 +121,18 @@
       "description": "Generate and validate business ideas, customer problems, markets, and MVP experiments.",
       "category": "business-ideas-entrepreneurship",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["use public or authorized research evidence"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "use public or authorized research evidence"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -90,11 +140,18 @@
       "description": "Analyze public-market investments using verified data, explicit assumptions, and risk scenarios.",
       "category": "stock-market-investment-research",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read cited public data; no trade execution"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read cited public data; no trade execution"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -102,11 +159,18 @@
       "description": "Develop evidence-based marketing, positioning, acquisition, and conversion experiments.",
       "category": "business-marketing-growth",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read supplied marketing evidence; no unapproved spend or publishing"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied marketing evidence; no unapproved spend or publishing"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -114,11 +178,18 @@
       "description": "Identify and remediate application, API, cloud, and supply-chain security risks defensively.",
       "category": "security-cybersecurity",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read authorized systems; testing requires explicit scope and authorization"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized systems; testing requires explicit scope and authorization"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -126,11 +197,18 @@
       "description": "Map privacy, AI, accessibility, and security obligations into evidence-backed compliance work.",
       "category": "legal-regulatory-compliance",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read authorized policy and control evidence"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized policy and control evidence"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -138,11 +216,18 @@
       "description": "Plan an original video from concept through script, storyboard, production, and accessible delivery.",
       "category": "ai-video-multimedia",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["use only licensed or authorized media assets"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "use only licensed or authorized media assets"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
     },
     {
@@ -150,12 +235,571 @@
       "description": "Plan original, platform-aware social content, publishing calendars, and performance measurement.",
       "category": "social-media-content-publishing-growth",
       "version": "1.0.0",
-      "source": {"type": "original", "repository": "Ar-Sa/AI-Skills"},
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
       "license": "MIT",
       "dependencies": [],
-      "compatibility": ["Agent Skills format; provider discovery not verified"],
-      "permissions": ["read authorized analytics; publishing requires explicit authorization"],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read authorized analytics; publishing requires explicit authorization"
+      ],
       "security_review": "instruction-only; repository review, not independently certified"
+    },
+    {
+      "name": "system-design",
+      "description": "Design and review software architecture, service boundaries, APIs, and scalable system behavior.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "database-engineering",
+      "description": "Design, query, migrate, and tune relational databases with safe data and availability practices.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "testing-quality",
+      "description": "Plan and perform focused software testing across unit, integration, end-to-end, API, accessibility, and visual behavior.",
+      "category": "code-review-quality-assurance",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "cloud-devops",
+      "description": "Plan and operate cloud infrastructure, containers, CI/CD, deployments, and infrastructure automation.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "ai-engineering",
+      "description": "Build and evaluate LLM features, retrieval systems, tool-using agents, and cost-aware AI applications.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "mobile-app-development",
+      "description": "Design, build, and validate cross-platform mobile applications for iOS and Android.",
+      "category": "website-mobile-design",
+      "version": "1.0.0",
+      "source": {
+        "type": "original",
+        "repository": "Ar-Sa/AI-Skills"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; discovery must be verified per agent"
+      ],
+      "permissions": [
+        "read supplied project context; external writes require explicit authorization"
+      ],
+      "security_review": "instruction-only; reviewed as repository content, not independently certified"
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+      "category": "database-engineering",
+      "version": "1.1.1",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "supabase/agent-skills",
+        "path": "skills/supabase-postgres-best-practices",
+        "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "url": "https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; no provider discovery test recorded"
+      ],
+      "permissions": [
+        "read supplied SQL and schema",
+        "database changes require explicit authorization"
+      ],
+      "security_review": "upstream markdown and license reviewed; not independently certified"
+    },
+    {
+      "name": "mcp-builder",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "category": "ai-engineering",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "anthropics/skills",
+        "path": "skills/mcp-builder",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/mcp-builder"
+      },
+      "dependencies": [
+        "Optional scripts require packages listed in skills/mcp-builder/scripts/requirements.txt",
+        "Optional evaluation uses the Anthropic API and a configured MCP server"
+      ],
+      "compatibility": [
+        "Agent Skills format; optional scripts require Python; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied project files",
+        "optional evaluation can run MCP tools and make billable API calls; require explicit authorization"
+      ],
+      "security_review": "upstream markdown, scripts, and license reviewed; scripts not executed; not independently certified"
+    },
+    {
+      "name": "azure-kubernetes",
+      "description": "Plan, create, and configure production-ready Azure Kubernetes Service (AKS) clusters. Covers Day-0 checklist, SKU selection (Automatic vs Standard), networking options (private API server, Azure CNI Overlay, egress configuration), security, and operations (autoscaling, upgrade strategy, cost analysis). WHEN: create AKS environment, provision AKS, enable AKS observability, design AKS networking, choose AKS SKU, secure AKS, optimize AKS, AKS spot nodes, AKS cluster-autoscaler, rightsize AKS pod, pod rightsizing, over-provisioned AKS pod, pod resource requests and limits, Vertical Pod Autoscaler, VPA recommendations.",
+      "category": "cloud-devops",
+      "version": "1.2.5",
+      "source": {
+        "type": "upstream",
+        "repository": "microsoft/azure-skills",
+        "path": "skills/azure-kubernetes",
+        "commit": "38835a02bce7ef1461a27a93e06e7f534dea3aca",
+        "url": "https://github.com/microsoft/azure-skills/tree/38835a02bce7ef1461a27a93e06e7f534dea3aca/skills/azure-kubernetes"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "Azure CLI or an authorized Azure MCP integration; Kubernetes tooling is optional"
+      ],
+      "compatibility": [
+        "Agent Skills format; Azure MCP/tool discovery and end-to-end execution not verified"
+      ],
+      "permissions": [
+        "read Azure scope only when authorized",
+        "cloud provisioning, modification, and cost-incurring operations require explicit approval"
+      ],
+      "security_review": "Microsoft source and MIT license reviewed; Hub safety note added; scripts/templates not executed; not independently certified"
+    },
+    {
+      "name": "azure-kubernetes-app-deploy",
+      "description": "Use when deploying an existing web application or API to an already-running Azure Kubernetes Service cluster. Detects the framework, generates a Dockerfile and Kubernetes manifests, validates against AKS Deployment Safeguards, and deploys with verification. WHEN: deploy app to AKS, deploy to existing AKS cluster, containerize app for Kubernetes, generate K8s manifests for Azure, set up CI/CD for AKS, my AKS deployment is failing safeguard checks, I have a Django/Express/Spring Boot app to run on AKS. DO NOT USE FOR: creating or provisioning an AKS cluster (use azure-kubernetes), assessing migration to AKS Automatic (use azure-kubernetes-automatic-readiness), or deploying to non-AKS targets like Web Apps, Container Apps, or Functions.",
+      "category": "cloud-devops",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "microsoft/azure-skills",
+        "path": "skills/azure-kubernetes/azure-kubernetes-app-deploy",
+        "commit": "38835a02bce7ef1461a27a93e06e7f534dea3aca",
+        "url": "https://github.com/microsoft/azure-skills/tree/38835a02bce7ef1461a27a93e06e7f534dea3aca/skills/azure-kubernetes/azure-kubernetes-app-deploy"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "Azure CLI, kubectl, a Docker-compatible builder, existing AKS cluster; agent-specific Azure access not included"
+      ],
+      "compatibility": [
+        "Agent Skills format; Azure MCP/tool discovery and end-to-end execution not verified"
+      ],
+      "permissions": [
+        "read authorized project and cluster context",
+        "writing files, image pushes, deployments, and billed cloud actions require explicit approval"
+      ],
+      "security_review": "Microsoft source and MIT license reviewed; Hub safety note added; scripts/templates not executed; not independently certified"
+    },
+    {
+      "name": "azure-kubernetes-automatic-readiness",
+      "description": "Assess Kubernetes workloads and cluster configuration for AKS Automatic compatibility. Identifies incompatibilities, generates fixes, and guides migration from AKS Standard to AKS Automatic. WHEN: migrate to AKS Automatic, check AKS Automatic readiness, validate manifests for Automatic, assess cluster for Automatic compatibility, fix deployment for Automatic compatibility, identify AKS Automatic migration blockers, is my cluster ready for AKS Automatic.",
+      "category": "cloud-devops",
+      "version": "1.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "microsoft/azure-skills",
+        "path": "skills/azure-kubernetes/azure-kubernetes-automatic-readiness",
+        "commit": "38835a02bce7ef1461a27a93e06e7f534dea3aca",
+        "url": "https://github.com/microsoft/azure-skills/tree/38835a02bce7ef1461a27a93e06e7f534dea3aca/skills/azure-kubernetes/azure-kubernetes-automatic-readiness"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "Optional: kubectl and jq for sanitized read-only assessment; Azure account capability for authorized metadata reads"
+      ],
+      "compatibility": [
+        "Agent Skills format; Azure MCP/tool discovery and end-to-end execution not verified"
+      ],
+      "permissions": [
+        "read authorized scope only",
+        "never expose Secret or ConfigMap values",
+        "file changes require explicit approval"
+      ],
+      "security_review": "Microsoft source and MIT license reviewed; Hub safety note added; scripts/templates not executed; not independently certified"
+    },
+    {
+      "name": "frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "category": "product-design",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "anthropics/skills",
+        "path": "skills/frontend-design",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied design brief and project files",
+        "write or modify UI code only within user-authorized scope"
+      ],
+      "security_review": "upstream skill and per-skill Apache-2.0 license reviewed; no scripts; not independently certified"
+    },
+    {
+      "name": "webapp-testing",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "category": "testing-quality",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "anthropics/skills",
+        "path": "skills/webapp-testing",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/webapp-testing"
+      },
+      "dependencies": [
+        "Optional Playwright scripts require Python Playwright; with_server.py runs user-supplied shell commands"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read local project and run browser automation",
+        "with_server.py uses shell=True and launches supplied server commands; inspect commands and keep them scoped to the authorized local project"
+      ],
+      "security_review": "upstream skill, example scripts, server helper, and per-skill Apache-2.0 license reviewed; scripts not executed; not independently certified"
+    },
+    {
+      "name": "skill-creator",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "category": "ai-engineering",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "anthropics/skills",
+        "path": "skills/skill-creator",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "url": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/skill-creator"
+      },
+      "dependencies": [
+        "Optional evaluation scripts require Claude Code CLI; no scripts run during hub installation"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read and write skill files in user-authorized project",
+        "optional eval invokes configured Claude CLI and may incur usage charges",
+        "review viewer may terminate a process on selected port; require explicit authorization"
+      ],
+      "security_review": "upstream markdown, scripts, assets, and Apache-2.0 license reviewed; scripts not executed; not independently certified"
+    },
+    {
+      "name": "systematic-debugging",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "obra/superpowers",
+        "path": "skills/systematic-debugging",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied source, logs, and test output",
+        "run diagnostics or supplied tests only when requested or authorized"
+      ],
+      "security_review": "MIT upstream content and helper shell script reviewed; helper not run; not independently certified"
+    },
+    {
+      "name": "test-driven-development",
+      "description": "Use when implementing any feature or bugfix, before writing implementation code",
+      "category": "testing-quality",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "obra/superpowers",
+        "path": "skills/test-driven-development",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read and modify project code and tests within authorized task",
+        "run tests only when requested or authorized"
+      ],
+      "security_review": "MIT upstream instructions and supporting reference reviewed; no executable files; not independently certified"
+    },
+    {
+      "name": "verification-before-completion",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "category": "testing-quality",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "obra/superpowers",
+        "path": "skills/verification-before-completion",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "url": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read project state and report evidence",
+        "run verification commands only when requested or authorized"
+      ],
+      "security_review": "MIT upstream instructions reviewed; no executable files; not independently certified"
+    },
+    {
+      "name": "seo-content-brief",
+      "description": "Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement guidance, and page-type templates. Supports both new page briefs and improve-existing-page briefs. Use when user says \"content brief\", \"write a brief\", \"content outline\", \"blog brief\", \"service page brief\", \"brief for\", \"writing brief\", \"content plan\", or \"outline for\".",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "AgriciDaniel/claude-seo",
+        "path": "skills/seo-content-brief",
+        "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+        "url": "https://github.com/AgriciDaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-content-brief"
+      },
+      "dependencies": [
+        "Optional SERP/keyword research can use DataForSEO or Ahrefs MCP tools; no account connection is included"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read user-provided or authorized public site and competitor information",
+        "external APIs or account data require explicit authorization",
+        "publishing, CMS edits, indexing submissions, or bulk page creation require explicit authorization and human review"
+      ],
+      "security_review": "upstream instructions, included text assets, and MIT license reviewed; no executable scripts; not independently certified"
+    },
+    {
+      "name": "seo-hreflang",
+      "description": "Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/region codes, and generates correct hreflang implementations. Use when user says \"hreflang\", \"i18n SEO\", \"international SEO\", \"multi-language\", \"multi-region\", or \"language tags\".",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "AgriciDaniel/claude-seo",
+        "path": "skills/seo-hreflang",
+        "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+        "url": "https://github.com/AgriciDaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-hreflang"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read user-provided or authorized public site and competitor information",
+        "external APIs or account data require explicit authorization",
+        "publishing, CMS edits, indexing submissions, or bulk page creation require explicit authorization and human review"
+      ],
+      "security_review": "upstream instructions, included text assets, and MIT license reviewed; no executable scripts; not independently certified"
+    },
+    {
+      "name": "seo-competitor-pages",
+      "description": "Generate SEO-optimized competitor comparison and alternatives pages. Covers \"X vs Y\" layouts, \"alternatives to X\" pages, feature matrices, schema markup, and conversion optimization. Use when user says \"comparison page\", \"vs page\", \"alternatives page\", \"competitor comparison\", \"X vs Y\", \"versus\", \"compare competitors\", or \"alternative to\".",
+      "category": "seo-online-visibility",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "upstream",
+        "repository": "AgriciDaniel/claude-seo",
+        "path": "skills/seo-competitor-pages",
+        "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+        "url": "https://github.com/AgriciDaniel/claude-seo/tree/b209a0976b2bf5b1363c537c2505a53c2680316f/skills/seo-competitor-pages"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read user-provided or authorized public site and competitor information",
+        "external APIs or account data require explicit authorization",
+        "publishing, CMS edits, indexing submissions, or bulk page creation require explicit authorization and human review"
+      ],
+      "security_review": "upstream instructions, included text assets, and MIT license reviewed; no executable scripts; not independently certified"
+    },
+    {
+      "name": "aws-cdk",
+      "description": "Authors, deploys, and troubleshoots AWS infrastructure using CDK with TypeScript or Python. Covers best practices, stack architecture, and construct patterns. Applies when writing CDK constructs, bootstrapping environments, running cdk deploy/synth/diff, fixing CDK or CloudFormation errors, planning stack structure, importing existing resources, resolving drift, or refactoring stacks without resource replacement.",
+      "category": "cloud-devops",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "aws/agent-toolkit-for-aws",
+        "path": "plugins/aws-core/skills/aws-cdk",
+        "commit": "36660aa1b645a2855c835f6df8d7597805c44bdb",
+        "url": "https://github.com/aws/agent-toolkit-for-aws/tree/36660aa1b645a2855c835f6df8d7597805c44bdb/plugins/aws-core/skills/aws-cdk"
+      },
+      "dependencies": [
+        "AWS CDK CLI and a project-specific deployment configuration for deployment workflows"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read project files and supplied AWS configuration without exposing secrets",
+        "AWS account access, IAM edits, deployments, resource writes/deletes, or billable operations require explicit authorization"
+      ],
+      "security_review": "official AWS skill and Apache-2.0 license reviewed; selected folders contain reference files but no executable scripts; not independently certified"
+    },
+    {
+      "name": "aws-database",
+      "description": "Routes any task involving AWS databases — choosing, comparing, recommending, getting started with, or operating a database — to the correct service-specific skill. Supersedes general training-data knowledge with post-training service updates, corrected limitations, and decision procedures for relational (Aurora, DSQL, RDS), key-value (DynamoDB), wide-column (Keyspaces), document (DocumentDB), graph (Neptune), time-series (Timestream), and in-memory/caching (ElastiCache, MemoryDB) workloads. Activates when a user describes building an application on AWS that will store, retrieve, or manage data, even if they do not mention 'database' explicitly.",
+      "category": "database-engineering",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "aws/agent-toolkit-for-aws",
+        "path": "plugins/aws-core/skills/aws-database",
+        "commit": "36660aa1b645a2855c835f6df8d7597805c44bdb",
+        "url": "https://github.com/aws/agent-toolkit-for-aws/tree/36660aa1b645a2855c835f6df8d7597805c44bdb/plugins/aws-core/skills/aws-database"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read project files and supplied AWS configuration without exposing secrets",
+        "AWS account access, IAM edits, deployments, resource writes/deletes, or billable operations require explicit authorization"
+      ],
+      "security_review": "official AWS skill and Apache-2.0 license reviewed; selected folders contain reference files but no executable scripts; not independently certified"
+    },
+    {
+      "name": "aws-containers",
+      "description": "Builds and deploys containerized workloads on Elastic Kubernetes Service (EKS), Elastic Container Service (ECS), Fargate, and ECR (Elastic Container Registry). Covers general EKS knowledge, Karpenter, AWS Load Balancer Controller and leveraging various open source Kubernetes projects with EKS. Covers general ECS knowledge, task definitions, Fargate services, ECS Exec, ECS Express Mode and ECS Managed Instances. Covers general Elastic Beanstalk knowledge, Elastic Beanstalk configuration and platforms supported by Elastic Beanstalk. Covers general ECR knowledge, ECR repository setup and lifecycle policies. Includes recommending, enabling, and reading Amazon ECS Action Logs to troubleshoot control-plane failures (deployment rollback/circuit-breaker, task placement, scaling, task replacement). Applies when deploying, debugging, or optimizing containers on AWS. Should be used instead of relying on internal knowledge for these services.",
+      "category": "cloud-devops",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "aws/agent-toolkit-for-aws",
+        "path": "plugins/aws-core/skills/aws-containers",
+        "commit": "36660aa1b645a2855c835f6df8d7597805c44bdb",
+        "url": "https://github.com/aws/agent-toolkit-for-aws/tree/36660aa1b645a2855c835f6df8d7597805c44bdb/plugins/aws-core/skills/aws-containers"
+      },
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read project files and supplied AWS configuration without exposing secrets",
+        "AWS account access, IAM edits, deployments, resource writes/deletes, or billable operations require explicit authorization"
+      ],
+      "security_review": "official AWS skill and Apache-2.0 license reviewed; selected folders contain reference files but no executable scripts; not independently certified"
+    },
+    {
+      "name": "aws-sdk-python-usage",
+      "description": "AWS SDK for Python (boto3/botocore) development patterns. You MUST use this skill when writing Python code that uses AWS services via boto3 or botocore. This includes creating service clients or resources, configuring sessions and credentials, handling errors with ClientError, using paginators and waiters, S3 file transfers and presigned URLs, DynamoDB table operations, and any boto3/botocore client configuration. Use this skill whenever Python code imports boto3 or botocore, or when the user asks about AWS operations in Python.",
+      "category": "software-engineering",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "upstream",
+        "repository": "aws/agent-toolkit-for-aws",
+        "path": "plugins/aws-core/skills/aws-sdk-python-usage",
+        "commit": "36660aa1b645a2855c835f6df8d7597805c44bdb",
+        "url": "https://github.com/aws/agent-toolkit-for-aws/tree/36660aa1b645a2855c835f6df8d7597805c44bdb/plugins/aws-core/skills/aws-sdk-python-usage"
+      },
+      "dependencies": [
+        "Python boto3/botocore for projects using the AWS SDK"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read project files and supplied AWS configuration without exposing secrets",
+        "AWS account access, IAM edits, deployments, resource writes/deletes, or billable operations require explicit authorization"
+      ],
+      "security_review": "official AWS skill and Apache-2.0 license reviewed; selected folders contain reference files but no executable scripts; not independently certified"
     }
   ]
 }

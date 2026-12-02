@@ -1358,6 +1358,167 @@
         "Redis queries, configuration changes, security changes, or production scans require explicit authorization"
       ],
       "security_review": "Official Redis instructions and included Markdown references statically reviewed; execution examples authorization-gated; no Redis server commands executed"
+    },
+    {
+      "name": "dart-add-unit-test",
+      "description": "Write and organize unit tests for functions, methods, and classes using `package:test`. Use when creating new logic or fixing bugs to ensure code remains correct and regression-free.",
+      "category": "testing-quality",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/dart-add-unit-test",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/dart-add-unit-test"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; target Flutter/Dart API depends on installed SDK; live agent execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dart/Flutter project files",
+        "project changes, dependency addition, analysis/tests, builds, and simulator/device execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific frontmatter removed; no helper scripts included; tool execution requires authorization"
+    },
+    {
+      "name": "flutter-add-widget-test",
+      "description": "Implement a component-level test using `WidgetTester` to verify UI rendering and user interactions (tapping, scrolling, entering text). Use when validating that a specific widget displays correct data and responds to events as expected.",
+      "category": "testing-quality",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-add-widget-test",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-add-widget-test"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; target Flutter/Dart API depends on installed SDK; live agent execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dart/Flutter project files",
+        "project changes, dependency addition, analysis/tests, builds, and simulator/device execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific frontmatter removed; no helper scripts included; tool execution requires authorization"
+    },
+    {
+      "name": "flutter-add-integration-test",
+      "description": "Configures Flutter Driver for app interaction and converts MCP actions into permanent integration tests. Use when adding integration testing to a project, exploring UI components via MCP, or automating user flows with the integration_test package.",
+      "category": "testing-quality",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-add-integration-test",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-add-integration-test"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; target Flutter/Dart API depends on installed SDK; live agent execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dart/Flutter project files",
+        "project changes, dependency addition, analysis/tests, builds, and simulator/device execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific frontmatter removed; no helper scripts included; tool execution requires authorization"
+    },
+    {
+      "name": "flutter-build-responsive-layout",
+      "description": "Use `LayoutBuilder`, `MediaQuery`, or `Expanded/Flexible` to create a layout that adapts to different screen sizes. Use when you need the UI to look good on both mobile and tablet/desktop form factors.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-build-responsive-layout",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-build-responsive-layout"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; target Flutter/Dart API depends on installed SDK; live agent execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dart/Flutter project files",
+        "project changes, dependency addition, analysis/tests, builds, and simulator/device execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific frontmatter removed; no helper scripts included; tool execution requires authorization"
+    },
+    {
+      "name": "flutter-setup-declarative-routing",
+      "description": "Configure `MaterialApp.router` using a package like `go_router` for advanced URL-based navigation. Use when developing web applications or mobile apps that require specific deep linking and browser history support.",
+      "category": "website-mobile-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "flutter/agent-plugins",
+        "path": "skills/flutter-setup-declarative-routing",
+        "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+        "url": "https://github.com/flutter/agent-plugins/tree/ff6d472ee66dbed566c4500edee460c94fde0a02/skills/flutter-setup-declarative-routing"
+      },
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; target Flutter/Dart API depends on installed SDK; live agent execution not verified"
+      ],
+      "permissions": [
+        "read authorized Dart/Flutter project files",
+        "project changes, dependency addition, analysis/tests, builds, and simulator/device execution require explicit authorization"
+      ],
+      "security_review": "Official Flutter team instructions statically reviewed; Gemini-specific frontmatter removed; no helper scripts included; tool execution requires authorization"
+    },
+    {
+      "name": "node",
+      "description": "Provides domain-specific best practices for Node.js development with TypeScript, covering type stripping, async patterns, error handling, streams, modules, testing, performance, caching, logging, and more. Use when setting up Node.js projects with native TypeScript support, configuring type stripping (--experimental-strip-types), writing Node 22+ TypeScript without a build step, or when the user mentions 'native TypeScript in Node', 'strip types', 'Node 22 TypeScript', '.ts files without compilation', 'ts-node alternative', or needs guidance on error handling, graceful shutdown, flaky tests, profiling, or environment configuration in Node.js. Helps configure tsconfig.json for type stripping, set up package.json scripts, handle module resolution and import extensions, and apply robust patterns across the full Node.js stack.",
+      "category": "software-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "mcollina/skills",
+        "path": "skills/node",
+        "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7",
+        "url": "https://github.com/mcollina/skills/tree/c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7/skills/node"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify Node.js/Fastify advice against the versions installed in the project; runtime evaluation not performed"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "package installation, project changes, server start, process signals, profiling and load tests require explicit authorization"
+      ],
+      "security_review": "MIT Node.js/Fastify instructions and rule references statically reviewed; local configuration claims qualified; process signaling and network exposure gated; no scripts run"
+    },
+    {
+      "name": "fastify-best-practices",
+      "description": "Guides development of Fastify Node.js backend servers and REST APIs using TypeScript or JavaScript. Use when building, configuring, or debugging a Fastify application \u2014 including defining routes, implementing plugins, setting up JSON Schema validation, handling errors, optimising performance, managing authentication, configuring CORS and security headers, integrating databases, working with WebSockets, and deploying to production. Covers the full Fastify request lifecycle (hooks, serialization, logging with Pino) and TypeScript integration via strip types. Trigger terms: Fastify, Node.js server, REST API, API routes, backend framework, fastify.config, server.ts, app.ts.",
+      "category": "software-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "upstream",
+        "repository": "mcollina/skills",
+        "path": "skills/fastify",
+        "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7",
+        "url": "https://github.com/mcollina/skills/tree/c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7/skills/fastify"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; verify Node.js/Fastify advice against the versions installed in the project; runtime evaluation not performed"
+      ],
+      "permissions": [
+        "read authorized project files",
+        "package installation, project changes, server start, process signals, profiling and load tests require explicit authorization"
+      ],
+      "security_review": "MIT Node.js/Fastify instructions and rule references statically reviewed; local configuration claims qualified; process signaling and network exposure gated; no scripts run"
     }
   ]
 }

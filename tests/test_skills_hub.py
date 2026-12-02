@@ -7,6 +7,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import skills_hub
+
 CLI = ROOT / "tools" / "skills_hub.py"
 
 
@@ -24,14 +27,27 @@ class SkillsHubTests(unittest.TestCase):
     def test_validate_checks_all_catalogued_skills(self):
         result = run_cli("validate")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("Valid: 37 skills", result.stdout)
+        self.assertIn("Valid: 41 skills", result.stdout)
+
+    def test_markdown_link_validator_rejects_broken_and_escaping_paths(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            library = Path(temp_dir) / "skills"
+            skill = library / "example"
+            skill.mkdir(parents=True)
+            doc = skill / "SKILL.md"
+            doc.write_text("[missing](references/nope.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(skills_hub.HubError, "broken local Markdown link"):
+                skills_hub.validate_markdown_links(skill, library)
+            doc.write_text("[outside](../../README.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(skills_hub.HubError, "escapes the skills library"):
+                skills_hub.validate_markdown_links(skill, library)
 
     def test_catalog_is_json_with_category_coverage(self):
         result = run_cli("catalog")
         self.assertEqual(result.returncode, 0, result.stderr)
         catalog = json.loads(result.stdout)
         categories = {entry["category"] for entry in catalog["skills"]}
-        self.assertEqual(len(catalog["skills"]), 37)
+        self.assertEqual(len(catalog["skills"]), 41)
         self.assertTrue({
             "software-engineering", "website-mobile-design", "code-review-quality-assurance",
             "seo-online-visibility", "executive-leadership", "running-growing-business",
@@ -82,15 +98,71 @@ class SkillsHubTests(unittest.TestCase):
             link.symlink_to(real, target_is_directory=True)
             result = run_cli("install", "--skill", "seo", "--target", str(link))
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("symlink target", result.stderr)
+            self.assertIn("symlink component", result.stderr)
             self.assertFalse((real / "seo").exists())
+
+    def test_install_refuses_symlinked_parent_component(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            real = root / "real"
+            real.mkdir()
+            alias = root / "alias"
+            alias.symlink_to(real, target_is_directory=True)
+            result = run_cli("install", "--skill", "seo", "--target", str(alias / "skills"))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("symlink component", result.stderr)
+            self.assertFalse((real / "skills").exists())
+
+    def test_install_refuses_symlink_before_parent_traversal(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            nested = root / "real" / "nested"
+            nested.mkdir(parents=True)
+            alias = root / "alias"
+            alias.symlink_to(nested, target_is_directory=True)
+            result = run_cli(
+                "install", "--skill", "seo", "--target", str(alias / ".." / "skills")
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("symlink component", result.stderr)
+            self.assertFalse((root / "real" / "skills").exists())
 
     def test_install_all_copies_complete_library(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             target = Path(temp_dir) / "skills"
             result = run_cli("install", "--all", "--target", str(target))
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 37)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 41)
+
+    def test_sync_is_dry_run_by_default_and_deduplicates_shared_provider_path(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "skills"
+            dry_run = run_cli(
+                "sync", "--provider", "codex", "--provider", "freebuff",
+                "--target", str(target),
+            )
+            self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
+            self.assertIn("41 missing", dry_run.stdout)
+            self.assertFalse(target.exists())
+
+            applied = run_cli(
+                "sync", "--provider", "codex", "--provider", "freebuff",
+                "--target", str(target), "--apply",
+            )
+            self.assertEqual(applied.returncode, 0, applied.stderr)
+            self.assertEqual(len(list(target.glob("*/SKILL.md"))), 41)
+            self.assertEqual(applied.stdout.count("Synced to"), 1)
+
+    def test_sync_preserves_unmanaged_and_modified_skill_folders(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "skills"
+            target.mkdir()
+            (target / "code-review").mkdir()
+            (target / "code-review" / "SKILL.md").write_text("unmanaged\n", encoding="utf-8")
+            result = run_cli("sync", "--provider", "codex", "--target", str(target), "--apply")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("conflict", result.stdout)
+            self.assertEqual((target / "code-review" / "SKILL.md").read_text(encoding="utf-8"), "unmanaged\n")
 
     def test_category_install_and_update_rollback(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -123,6 +195,97 @@ class SkillsHubTests(unittest.TestCase):
             self.assertEqual(restored.returncode, 0, restored.stderr)
             self.assertEqual(skill_file.read_text(encoding="utf-8"), old_text)
             self.assertFalse((target / ".skills-hub-backups" / installed.name).exists())
+
+    def test_update_detects_metadata_only_changes_and_rolls_back_metadata(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "skills"
+            installed = run_cli("install", "--skill", "seo", "--target", str(target))
+            self.assertEqual(installed.returncode, 0, installed.stderr)
+            manifest_path = target / ".skills-hub-manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            record = manifest["skills"]["seo"]
+            for key in ("version", "license", "source"):
+                record.pop(key, None)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            updated = run_cli("update", "--skill", "seo", "--target", str(target))
+            self.assertEqual(updated.returncode, 0, updated.stderr)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            record = manifest["skills"]["seo"]
+            self.assertEqual(record["version"], "1.0.0")
+            self.assertEqual(record["source"]["type"], "original")
+            self.assertEqual(record["previous_metadata"], {})
+            self.assertTrue(record["metadata_only_update"])
+            self.assertNotIn("previous_files", record)
+            self.assertFalse((target / ".skills-hub-backups" / "seo").exists())
+
+            restored = run_cli("rollback", "--skill", "seo", "--target", str(target))
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertNotIn("version", manifest["skills"]["seo"])
+
+    def test_mixed_content_and_metadata_only_updates_roll_back_together(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "skills"
+            installed = run_cli(
+                "install", "--skill", "seo", "--skill", "code-review", "--target", str(target)
+            )
+            self.assertEqual(installed.returncode, 0, installed.stderr)
+            import hashlib
+            manifest_path = target / ".skills-hub-manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            changed = target / "seo" / "SKILL.md"
+            old_text = changed.read_text(encoding="utf-8") + "\nprior version\n"
+            changed.write_text(old_text, encoding="utf-8")
+            manifest["skills"]["seo"]["files"]["SKILL.md"] = hashlib.sha256(old_text.encode()).hexdigest()
+            for key in ("version", "license", "source"):
+                manifest["skills"]["code-review"].pop(key, None)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            updated = run_cli(
+                "update", "--skill", "seo", "--skill", "code-review", "--target", str(target)
+            )
+            self.assertEqual(updated.returncode, 0, updated.stderr)
+            after_update = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertTrue(after_update["skills"]["code-review"]["metadata_only_update"])
+            self.assertNotIn("previous_files", after_update["skills"]["code-review"])
+            self.assertTrue((target / ".skills-hub-backups" / "seo").is_dir())
+            self.assertFalse((target / ".skills-hub-backups" / "code-review").exists())
+
+            restored = run_cli(
+                "rollback", "--skill", "seo", "--skill", "code-review", "--target", str(target)
+            )
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertEqual(changed.read_text(encoding="utf-8"), old_text)
+            after_rollback = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertNotIn("version", after_rollback["skills"]["code-review"])
+
+    def test_doctor_reports_unverified_runtime_discovery(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            result = run_cli("doctor", "--target", str(Path(temp_dir) / "skills"))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Codex:", result.stdout)
+            self.assertIn("Freebuff:", result.stdout)
+            self.assertIn("not been verified", result.stdout)
+
+    def test_rollback_rejects_unrecognized_previous_metadata_keys(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir) / "skills"
+            installed = run_cli("install", "--skill", "seo", "--target", str(target))
+            self.assertEqual(installed.returncode, 0, installed.stderr)
+            manifest_path = target / ".skills-hub-manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["skills"]["seo"]["metadata_only_update"] = True
+            manifest["skills"]["seo"]["previous_metadata"] = {
+                "version": "0.9.0", "files": {"fake": "0" * 64}
+            }
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            before = (target / "seo" / "SKILL.md").read_bytes()
+
+            rolled_back = run_cli("rollback", "--skill", "seo", "--target", str(target))
+            self.assertNotEqual(rolled_back.returncode, 0)
+            self.assertIn("previous_metadata", rolled_back.stderr)
+            self.assertEqual((target / "seo" / "SKILL.md").read_bytes(), before)
 
     def test_uninstall_removes_only_unchanged_managed_skills(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -157,7 +320,7 @@ class SkillsHubTests(unittest.TestCase):
             "azure-kubernetes-app-deploy", "azure-kubernetes-automatic-readiness",
             "systematic-debugging", "test-driven-development", "verification-before-completion",
             "seo-content-brief", "seo-hreflang", "seo-competitor-pages",
-            "aws-cdk", "aws-database", "aws-containers", "aws-sdk-python-usage"
+            "aws-cdk", "aws-database", "aws-containers", "aws-sdk-python-usage", "10k-digest", "gdpr-data-mapper", "produce-ai-video", "web-accessibility"
         })
         for entry in upstream:
             self.assertRegex(entry["source"].get("commit", ""), r"^[0-9a-f]{40}$")

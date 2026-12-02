@@ -1,0 +1,24 @@
+# Acceptance status
+
+Snapshot: 2026-12-02. A passing catalog or install check proves file-level behavior only; it does not prove that a model discovered or correctly used a skill.
+
+| Criterion | Status | Evidence and remaining scope |
+| --- | --- | --- |
+| All requested broad categories have a starting skill | **FAIL** | 41 skills cover 18 categories. Detailed subcategory gaps are tracked in [COVERAGE.md](COVERAGE.md); many domains still need focused workflows. |
+| Upstream provenance, immutable pins, licenses, metadata, and local Markdown links | **PASS** | `python3 tools/skills_hub.py validate` passes all 41 entries. Upstream packages retain their per-source `LICENSE.txt` and `UPSTREAM.md`; validation checks skill directories for symlinks and local Markdown link errors. Static acquisition review does not certify upstream factual correctness. |
+| Installer, update, rollback, removal, symlink defense, metadata migration | **PASS** | 20 local unit tests pass, including symlinked ancestors with `..`, unmanaged-folder preservation, content and metadata-only rollback, and malformed rollback metadata. Upstream updates are still from the current checkout; there is no remote update checker. |
+| Central installation on this Mac | **PASS** | 41 managed skill folders are in `~/.agents/skills/`; all installed file hashes match this checkout. `sync --provider codex --provider freebuff` reports 0 missing, conflicts, modified skills, or available updates. Four recently adapted skills have retained rollback snapshots. |
+| Codex and Freebuff skill discovery and execution | **BLOCKED** | Both products are detected and document the shared `~/.agents/skills/` path. No representative skill was invoked in either runtime. Freebuff desktop UI verification was unavailable because Computer Use permission was not granted; Freebuff runtime loading can also depend on `includeHomeSkills` configuration. |
+| Other provider integrations | **FAIL** | `doctor` detects installed apps/CLIs conservatively. Claude Code, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, and Ollama-specific adapters are not configured here. Ollama is a model runtime and needs a separate agent layer. Muse's documented personal app does not support custom file-based skills. |
+| Representative real tasks, skill selection/composition, conflict behavior, and provider failure recovery | **BLOCKED** | No live agent execution or behavior evaluation has been completed. Imported scripts were statically reviewed where applicable; they were not run as part of acquisition. |
+| GitHub CI/CD and public installation from the remote repository | **BLOCKED** | Local validation and unit tests pass. No CI run was triggered for this unpushed checkout, and installation from the public GitHub URL remains to be verified in CI or a clean environment. |
+| Comprehensive bulk PR | **BLOCKED** | Work is still in progress on the existing `codex/skills-hub-foundation` branch. No publication or merge has occurred. |
+| MCP capability catalog and provider-specific configuration adapters | **FAIL** | The skill catalog records dependencies and permissions, but there is no separate MCP server catalog or provider configuration adapter. No credentials or private provider configuration were added. |
+
+## Current local evidence
+
+- Catalog validator: `Valid: 41 skills`.
+- Unit suite: 20 tests pass on Python 3.9.6.
+- Local installation: 41 managed folders; source/content hash comparison passes.
+- Shared-path synchronization: dry run reports no drift.
+- Provider health report explicitly states that discovery and skill execution are unverified.

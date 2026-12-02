@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import plistlib
 import re
 import shutil
 import sys
@@ -16,10 +17,146 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
 SKILLS_DIR = ROOT / "skills"
 SKILL_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+PROVIDER_PATH = "~/.agents/skills"
+PROVIDERS = {
+    "codex": {
+        "label": "Codex",
+        "executables": ["codex"],
+        "apps": ["ChatGPT.app", "Codex.app"],
+        "path": PROVIDER_PATH,
+        "status": "native shared path",
+        "evidence": "https://developers.openai.com/api/reference/cli",
+    },
+    "freebuff": {
+        "label": "Freebuff",
+        "executables": ["freebuff"],
+        "apps": ["Freebuff.app"],
+        "path": PROVIDER_PATH,
+        "status": "native shared path",
+        "evidence": "https://github.com/CodebuffAI/freebuff/blob/main/common/src/templates/initial-agents-dir/skills/README.md",
+    },
+    "claude-code": {
+        "label": "Claude Code",
+        "executables": ["claude"],
+        "apps": ["Claude.app"],
+        "path": None,
+        "status": "native format; provider sync not configured",
+        "evidence": None,
+    },
+    "cursor": {
+        "label": "Cursor",
+        "executables": ["cursor"],
+        "apps": ["Cursor.app"],
+        "path": None,
+        "status": "not verified",
+        "evidence": None,
+    },
+    "gemini-cli": {
+        "label": "Gemini CLI",
+        "executables": ["gemini"],
+        "apps": [],
+        "path": None,
+        "status": "not verified",
+        "evidence": None,
+    },
+    "opencode": {
+        "label": "OpenCode",
+        "executables": ["opencode"],
+        "apps": ["OpenCode.app"],
+        "path": None,
+        "status": "not verified",
+        "evidence": None,
+    },
+    "github-copilot": {
+        "label": "GitHub Copilot CLI",
+        "executables": ["copilot"],
+        "apps": [],
+        "path": None,
+        "status": "not verified",
+        "evidence": None,
+    },
+    "windsurf": {
+        "label": "Windsurf",
+        "executables": ["windsurf"],
+        "apps": ["Windsurf.app"],
+        "path": None,
+        "status": "not verified",
+        "evidence": None,
+    },
+    "ollama": {
+        "label": "Ollama model runtime",
+        "executables": ["ollama"],
+        "apps": ["Ollama.app"],
+        "path": None,
+        "status": "model runtime only; agent layer required",
+        "evidence": None,
+    },
+    "muse": {
+        "label": "Meta Muse",
+        "executables": [],
+        "apps": ["Muse.app"],
+        "path": None,
+        "status": "unsupported for custom file-based skills",
+        "evidence": "https://www.meta.com/help/superintelligence/2797651547267109/",
+    },
+}
 
 
 class HubError(Exception):
     """A user-facing catalog or installation error."""
+
+
+def reject_symlink_components(path):
+    """Return an absolute path only when no existing component is a symlink."""
+    supplied = Path(path).expanduser()
+    if not supplied.is_absolute():
+        supplied = Path.cwd() / supplied
+    current = Path(supplied.anchor)
+    for part in supplied.parts[1:]:
+        if part == "..":
+            current = current.parent
+            continue
+        if part in ("", "."):
+            continue
+        current = current / part
+        # macOS exposes standard temporary roots through these system aliases.
+        if current.is_symlink() and str(current) not in ("/tmp", "/var"):
+            raise HubError(f"refusing path with symlink component: {current}")
+    return current.resolve()
+
+
+def provider_inventory():
+    """Read installed app/CLI presence without opening provider configuration."""
+    applications = [Path("/Applications"), Path.home() / "Applications"]
+    inventory = []
+    for key, profile in PROVIDERS.items():
+        executable = next((shutil.which(item) for item in profile["executables"] if shutil.which(item)), None)
+        app_path = next(
+            (base / name for base in applications for name in profile["apps"] if (base / name).is_dir()),
+            None,
+        )
+        version = None
+        if app_path:
+            info = app_path / "Contents" / "Info.plist"
+            try:
+                with info.open("rb") as stream:
+                    plist = plistlib.load(stream)
+                version = plist.get("CFBundleShortVersionString") or plist.get("CFBundleVersion")
+            except (OSError, plistlib.InvalidFileException):
+                pass
+        inventory.append({
+            "id": key,
+            "label": profile["label"],
+            "detected": bool(executable or app_path),
+            "executable": executable,
+            "app": str(app_path) if app_path else None,
+            "version": version,
+            "path": profile["path"],
+            "status": profile["status"],
+            "evidence": profile["evidence"],
+        })
+    return inventory
 
 
 def tree_hashes(directory):
@@ -33,6 +170,30 @@ def tree_hashes(directory):
         elif not path.is_dir():
             raise HubError(f"refusing unsupported file type: {path}")
     return hashes
+
+
+def validate_markdown_links(skill_dir, skills_root=SKILLS_DIR):
+    """Reject broken relative links and links that escape the skill library."""
+    library_root = skills_root.resolve()
+    for markdown in skill_dir.rglob("*.md"):
+        if markdown.is_symlink():
+            raise HubError(f"refusing skill containing symlink: {markdown}")
+        try:
+            content = markdown.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            raise HubError(f"cannot read {markdown}: {exc}") from exc
+        for raw_target in MARKDOWN_LINK.findall(content):
+            target = raw_target.strip().split()[0].strip("<>")
+            if not target or target.startswith(("http://", "https://", "mailto:", "data:", "#")):
+                continue
+            relative = target.split("#", 1)[0]
+            if not relative:
+                continue
+            resolved = (markdown.parent / relative).resolve()
+            if not resolved.is_relative_to(library_root):
+                raise HubError(f"{markdown}: local link escapes the skills library: {target}")
+            if not resolved.exists():
+                raise HubError(f"{markdown}: broken local Markdown link: {target}")
 
 
 def read_manifest(target):
@@ -63,6 +224,27 @@ def read_manifest(target):
                         or ".." in relative_path.parts or not isinstance(digest, str)
                         or not re.fullmatch(r"[0-9a-f]{64}", digest)):
                     raise HubError(f"invalid file record for installed skill {name}")
+        for key in ("version", "license", "previous_version", "previous_license"):
+            if key in record and not isinstance(record[key], str):
+                raise HubError(f"invalid {key} metadata for installed skill {name}")
+        for key in ("source", "previous_source"):
+            if key in record and not isinstance(record[key], dict):
+                raise HubError(f"invalid {key} metadata for installed skill {name}")
+        if "previous_metadata" in record:
+            previous_metadata = record["previous_metadata"]
+            if (not isinstance(previous_metadata, dict)
+                    or set(previous_metadata) - {"version", "license", "source"}):
+                raise HubError(f"invalid previous_metadata for installed skill {name}")
+            if any(not isinstance(previous_metadata[key], str)
+                   for key in ("version", "license") if key in previous_metadata):
+                raise HubError(f"invalid previous_metadata for installed skill {name}")
+            if ("source" in previous_metadata
+                    and (not isinstance(previous_metadata["source"], dict)
+                         or not all(isinstance(key, str) and isinstance(value, str)
+                                    for key, value in previous_metadata["source"].items()))):
+                raise HubError(f"invalid previous_metadata for installed skill {name}")
+        if "metadata_only_update" in record and not isinstance(record["metadata_only_update"], bool):
+            raise HubError(f"invalid metadata_only_update flag for installed skill {name}")
     return manifest
 
 
@@ -191,6 +373,8 @@ def validate():
         skill_dir = SKILLS_DIR / name
         if skill_dir.is_symlink() or not skill_dir.is_dir():
             raise HubError(f"{name}: expected a real skill directory at {skill_dir}")
+        tree_hashes(skill_dir)
+        validate_markdown_links(skill_dir)
         if entry["source"]["type"] == "upstream":
             source = entry["source"]
             if not all(isinstance(source.get(key), str) and source[key].strip()
@@ -233,6 +417,18 @@ def select_entries(catalog, category=None):
     return entries
 
 
+def catalog_metadata(entry):
+    return {
+        "version": str(entry["version"]),
+        "license": entry["license"],
+        "source": entry["source"],
+    }
+
+
+def metadata_from_record(record):
+    return {key: record[key] for key in ("version", "license", "source") if key in record}
+
+
 def install(names, target):
     validate()
     catalog = load_catalog()
@@ -245,9 +441,7 @@ def install(names, target):
         if not isinstance(name, str) or not SKILL_ID.fullmatch(name) or name not in by_name:
             raise HubError(f"unknown skill: {name!r}")
 
-    target = Path(target).expanduser()
-    if target.exists() and target.is_symlink():
-        raise HubError(f"refusing to install through symlink target: {target}")
+    target = reject_symlink_components(target)
     try:
         target.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
@@ -282,7 +476,10 @@ def install(names, target):
                 committed.append(destination)
             updated = {"schema_version": 1, "skills": dict(manifest["skills"])}
             for name, destination in zip(names, committed):
-                updated["skills"][name] = {"files": tree_hashes(destination)}
+                entry = by_name[name]
+                record = {"files": tree_hashes(destination)}
+                record.update(catalog_metadata(entry))
+                updated["skills"][name] = record
             write_manifest(target, updated)
     except (OSError, HubError) as exc:
         for destination in reversed(committed):
@@ -297,13 +494,14 @@ def update(names, target):
     """Replace unchanged managed skills, keeping one local rollback snapshot."""
     validate()
     catalog = load_catalog()
-    known = {entry["name"] for entry in catalog["skills"]}
+    by_name = {entry["name"]: entry for entry in catalog["skills"]}
+    known = set(by_name)
     if not names or len(set(names)) != len(names):
         raise HubError("select unique skills with --skill or --all")
     if any(name not in known for name in names):
         raise HubError("update selection contains an unknown skill")
-    target = Path(target).expanduser()
-    if target.is_symlink() or not target.is_dir():
+    target = reject_symlink_components(target)
+    if not target.is_dir():
         raise HubError(f"target must be an existing real directory: {target}")
     manifest = read_manifest(target)
     backup_root = target / ".skills-hub-backups"
@@ -324,33 +522,40 @@ def update(names, target):
         if source.is_symlink() or not source.is_dir():
             raise HubError(f"invalid skill source: {source}")
         new_hashes = tree_hashes(source)
-        if new_hashes != record["files"]:
-            prepared.append((name, record, new_hashes))
+        new_metadata = catalog_metadata(by_name[name])
+        if new_hashes != record["files"] or new_metadata != metadata_from_record(record):
+            prepared.append((name, record, new_hashes, new_metadata, new_hashes != record["files"]))
     if not prepared:
         return []
 
-    backup_root.mkdir(exist_ok=True)
+    content_updates = [item for item in prepared if item[4]]
+    if content_updates:
+        backup_root.mkdir(exist_ok=True)
     updated = {"schema_version": 1, "skills": dict(manifest["skills"])}
     committed = []
     try:
         with tempfile.TemporaryDirectory(prefix=".skills-hub-update-", dir=target) as tmp:
             stage_root = Path(tmp)
-            for name, _, _ in prepared:
+            for name, _, _, _, has_content_changes in content_updates:
                 shutil.copytree(SKILLS_DIR / name, stage_root / name)
-            for name, old_record, new_hashes in prepared:
+            for name, old_record, new_hashes, new_metadata, has_content_changes in prepared:
                 destination = target / name
-                backup = backup_root / name
-                destination.rename(backup)
-                try:
-                    (stage_root / name).rename(destination)
-                except OSError:
-                    backup.rename(destination)
-                    raise
-                committed.append((name, old_record))
-                updated["skills"][name] = {
-                    "files": new_hashes,
-                    "previous_files": old_record["files"],
-                }
+                next_record = {"files": new_hashes}
+                if has_content_changes:
+                    backup = backup_root / name
+                    destination.rename(backup)
+                    try:
+                        (stage_root / name).rename(destination)
+                    except OSError:
+                        backup.rename(destination)
+                        raise
+                    committed.append((name, old_record))
+                    next_record["previous_files"] = old_record["files"]
+                else:
+                    next_record["metadata_only_update"] = True
+                next_record["previous_metadata"] = metadata_from_record(old_record)
+                next_record.update(new_metadata)
+                updated["skills"][name] = next_record
             write_manifest(target, updated)
     except (OSError, HubError) as exc:
         for name, old_record in reversed(committed):
@@ -366,7 +571,7 @@ def update(names, target):
         if isinstance(exc, HubError):
             raise
         raise HubError(f"update failed and was rolled back: {exc}") from exc
-    return [str(target / name) for name, _, _ in prepared]
+    return [str(target / name) for name, _, _, _, _ in prepared]
 
 
 def rollback(names, target):
@@ -374,25 +579,30 @@ def rollback(names, target):
     if (not names or len(set(names)) != len(names)
             or any(not isinstance(name, str) or not SKILL_ID.fullmatch(name) for name in names)):
         raise HubError("select unique skills with --skill or --all")
-    target = Path(target).expanduser()
-    if target.is_symlink() or not target.is_dir():
+    target = reject_symlink_components(target)
+    if not target.is_dir():
         raise HubError(f"target must be an existing real directory: {target}")
     manifest = read_manifest(target)
     backup_root = target / ".skills-hub-backups"
-    if backup_root.is_symlink() or not backup_root.is_dir():
-        raise HubError("no rollback snapshots are available")
+    if backup_root.is_symlink():
+        raise HubError("refusing symlinked backup directory")
     prepared = []
     for name in names:
         record = manifest["skills"].get(name)
         destination = target / name
         backup = backup_root / name
         previous = record.get("previous_files") if isinstance(record, dict) else None
-        if (not isinstance(previous, dict) or destination.is_symlink() or not destination.is_dir()
-                or backup.is_symlink() or not backup.is_dir()):
+        previous_metadata = record.get("previous_metadata", {}) if isinstance(record, dict) else {}
+        metadata_only = isinstance(record, dict) and record.get("metadata_only_update") is True
+        if (destination.is_symlink() or not destination.is_dir()
+                or (metadata_only and (previous is not None or backup.exists() or backup.is_symlink()))
+                or (not metadata_only and (not isinstance(previous, dict)
+                    or backup.is_symlink() or not backup.is_dir()))):
             raise HubError(f"no valid rollback snapshot for skill: {name}")
-        if tree_hashes(destination) != record["files"] or tree_hashes(backup) != previous:
+        if (tree_hashes(destination) != record["files"]
+                or (not metadata_only and tree_hashes(backup) != previous)):
             raise HubError(f"refusing rollback after local changes to skill or snapshot: {name}")
-        prepared.append((name, record, previous))
+        prepared.append((name, record, previous, previous_metadata, metadata_only))
 
     original_manifest = json.loads(json.dumps(manifest))
     updated = json.loads(json.dumps(manifest))
@@ -400,7 +610,12 @@ def rollback(names, target):
     try:
         with tempfile.TemporaryDirectory(prefix=".skills-hub-rollback-", dir=target) as tmp:
             stage_root = Path(tmp)
-            for name, record, previous in prepared:
+            for name, record, previous, previous_metadata, metadata_only in prepared:
+                if metadata_only:
+                    restored_record = {"files": record["files"]}
+                    restored_record.update(previous_metadata)
+                    updated["skills"][name] = restored_record
+                    continue
                 current = target / name
                 backup = backup_root / name
                 parked = stage_root / name
@@ -411,7 +626,9 @@ def rollback(names, target):
                     parked.rename(current)
                     raise
                 moved.append((name, parked, record))
-                updated["skills"][name] = {"files": previous}
+                restored_record = {"files": previous}
+                restored_record.update(previous_metadata)
+                updated["skills"][name] = restored_record
             write_manifest(target, updated)
     except (OSError, HubError) as exc:
         for name, parked, record in reversed(moved):
@@ -427,7 +644,7 @@ def rollback(names, target):
         if isinstance(exc, HubError):
             raise
         raise HubError(f"rollback failed and was reverted: {exc}") from exc
-    return [str(target / name) for name, _, _ in prepared]
+    return [str(target / name) for name, _, _, _, _ in prepared]
 
 
 def uninstall(names, target):
@@ -435,8 +652,8 @@ def uninstall(names, target):
         raise HubError("select skills with --skill or --all")
     if len(set(names)) != len(names):
         raise HubError("duplicate skill selection")
-    target = Path(target).expanduser()
-    if target.is_symlink() or not target.is_dir():
+    target = reject_symlink_components(target)
+    if not target.is_dir():
         raise HubError(f"target must be an existing real directory: {target}")
     manifest = read_manifest(target)
     for name in names:
@@ -479,6 +696,73 @@ def uninstall(names, target):
     return [str(target / name) for name in names]
 
 
+def sync_providers(providers, target, apply=False):
+    """Reconcile missing skills into documented shared provider directories."""
+    if not providers:
+        providers = ["codex", "freebuff"]
+    if len(set(providers)) != len(providers) or any(name not in ("codex", "freebuff") for name in providers):
+        raise HubError("sync is configured only for the documented Codex and Freebuff shared skill path")
+    target = reject_symlink_components(target)
+    catalog = load_catalog()
+    manifest = read_manifest(target)
+    entries = {entry["name"]: entry for entry in catalog["skills"]}
+    missing = []
+    conflicts = []
+    modified = []
+    updates = []
+    for name, entry in entries.items():
+        destination = target / name
+        record = manifest["skills"].get(name)
+        if destination.is_symlink():
+            conflicts.append(name)
+        elif destination.exists():
+            if record is None or not destination.is_dir():
+                conflicts.append(name)
+            elif tree_hashes(destination) != record["files"]:
+                modified.append(name)
+            elif (tree_hashes(SKILLS_DIR / name) != record["files"]
+                    or catalog_metadata(entry) != metadata_from_record(record)):
+                updates.append(name)
+        else:
+            missing.append(name)
+
+    mode = "apply" if apply else "dry run"
+    print(
+        f"{len(missing)} missing, {len(conflicts)} conflict, "
+        f"{len(modified)} modified, {len(updates)} update available ({mode})."
+    )
+    if apply and missing:
+        for path in install(missing, target):
+            print(f"Installed {path}")
+    elif missing:
+        print("Use --apply to install missing skills; existing folders are preserved.")
+    if updates:
+        print("Use update --skill NAME after reviewing the checkout to update managed skills.")
+    if conflicts or modified:
+        print("Resolve conflicts or review local edits manually; sync did not change those folders.")
+    if apply:
+        print(f"Synced to {target}")
+    return {"missing": missing, "conflicts": conflicts, "modified": modified, "updates": updates}
+
+
+def doctor(target):
+    """Report installed runtimes and evidence-backed skill path support."""
+    target = reject_symlink_components(target)
+    inventory = provider_inventory()
+    manifest = read_manifest(target)
+    managed = len(manifest["skills"])
+    print(f"Managed skill folders: {managed} at {target}")
+    for provider in inventory:
+        installed = "detected" if provider["detected"] else "not detected"
+        version = f" ({provider['version']})" if provider["version"] else ""
+        print(f"{provider['label']}: {installed}{version}; {provider['status']}")
+        if provider["path"]:
+            print(f"  skill path: {Path(provider['path']).expanduser()}")
+        if provider["evidence"]:
+            print(f"  evidence: {provider['evidence']}")
+    print("Agent discovery and skill execution have not been verified by this report.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -511,6 +795,12 @@ def main(argv=None):
     uninstall_selection.add_argument("--skill", action="append", metavar="NAME")
     uninstall_selection.add_argument("--all", action="store_true")
     uninstall_parser.add_argument("--target", default="~/.agents/skills")
+    sync_parser = subparsers.add_parser("sync", help="safely reconcile skills in shared provider directories")
+    sync_parser.add_argument("--provider", action="append", choices=("codex", "freebuff"), metavar="PROVIDER")
+    sync_parser.add_argument("--target", default=PROVIDER_PATH)
+    sync_parser.add_argument("--apply", action="store_true", help="install missing skills; never overwrite existing folders")
+    doctor_parser = subparsers.add_parser("doctor", help="report installed agents and verified skill path support")
+    doctor_parser.add_argument("--target", default=PROVIDER_PATH)
     args = parser.parse_args(argv)
     try:
         catalog = load_catalog()
@@ -573,6 +863,10 @@ def main(argv=None):
             names = args.skill if args.skill is not None else list(read_manifest(target)["skills"])
             for path in uninstall(names, target):
                 print(f"Uninstalled {path}")
+        elif args.command == "sync":
+            sync_providers(args.provider, args.target, apply=args.apply)
+        elif args.command == "doctor":
+            doctor(args.target)
     except (HubError, OSError, KeyError, TypeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

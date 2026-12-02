@@ -1,11 +1,11 @@
 # Coverage and acquisition backlog
 
-Inventory snapshot: 2026-12-02. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
+Inventory snapshot: 2026-12-02; 41 skills cataloged. A listed category means the catalog has a relevant starting point; it does not mean every subtopic below is complete or verified in a live agent.
 
 | Area | Current coverage | Highest-priority gaps |
 | --- | --- | --- |
 | Software engineering | Partial: general engineering, system design, database/Postgres, cloud/DevOps, AWS CDK/database/container/SDK, AI/MCP, debugging, TDD | Focused JavaScript/TypeScript, Node/React/Next.js, API design, Redis, Docker, GCP, CI/CD, dependency and performance maintenance |
-| Website and mobile design | Partial: product/frontend design, mobile application development | Design systems, research and usability tests, conversion/onboarding, React Native/Expo/Flutter depth, visual regression, accessibility |
+| Website and mobile design | Partial: product/frontend design, mobile application development, upstream WCAG 2.2 web accessibility workflow | Design systems, research and usability tests, conversion/onboarding, React Native/Expo/Flutter depth, visual regression, mobile accessibility and live browser/AT verification |
 | Code review and QA | Partial: code review, general testing, Playwright web testing, verification | API/database/mobile/accessibility/security/load tests, performance and memory analysis, bulk PR/release readiness |
 | SEO and visibility | Partial: general SEO, content briefs, international SEO, and comparison pages | Technical/local/international/programmatic SEO, keyword/backlink workflows, Search Console, structured data/indexing, AI search visibility |
 | Executive leadership | Partial: general executive leadership | Hiring, delegation, fundraising, board reporting, crisis management, detailed financial planning |
@@ -14,8 +14,8 @@ Inventory snapshot: 2026-12-02. A listed category means the catalog has a releva
 | Investment research | Partial: research and analysis | Statement analysis, DCF, technical/quant, portfolios, ETFs/dividends, backtesting, timestamped data adapters |
 | Marketing and growth | Partial: general growth and social content | Paid ads, email, affiliate/referral, attribution, analytics and channel-specific campaign skills |
 | Security | Partial: application security and AKS safeguards | Cloud/API/database/identity security, incident response, privacy, threat modeling, AI-agent security |
-| Legal and compliance | Partial: general compliance | Control-specific GDPR/CCPA, SOC 2/ISO/NIST/PCI/HIPAA, EU AI Act, evidence collection and update process |
-| Video and multimedia | Partial: video production | Tool-aware generation/rendering, editing/FFmpeg, audio, subtitles, and character consistency |
+| Legal and compliance | Partial: general compliance and upstream GDPR data-mapping draft | CCPA/CPRA, SOC 2/ISO/NIST/PCI/HIPAA, EU AI Act, evidence collection and update process |
+| Video and multimedia | Partial: video production plus upstream AI-video production workflow | Verified provider/tool adapters, FFmpeg execution, and actual end-to-end media generation remain unverified |
 | Social publishing | Partial: general social media growth | Platform-specific analytics/publishing adapters and verified execution paths |
 
 ## Acquisition order

@@ -800,6 +800,100 @@
         "AWS account access, IAM edits, deployments, resource writes/deletes, or billable operations require explicit authorization"
       ],
       "security_review": "official AWS skill and Apache-2.0 license reviewed; selected folders contain reference files but no executable scripts; not independently certified"
+    },
+    {
+      "name": "10k-digest",
+      "description": "Summarize SEC 10-K annual reports into a sourced, section-by-section digest with verified filing provenance, key metrics, limitations, and no trade recommendations.",
+      "category": "stock-market-investment-research",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "yennanliu/InvestSkill",
+        "path": "plugins/us-stock-analysis/skills/10k-digest",
+        "commit": "4d61af4ae5545a8fae8a78642c4f1a56ea3a20ec",
+        "url": "https://github.com/yennanliu/InvestSkill/tree/4d61af4ae5545a8fae8a78642c4f1a56ea3a20ec/plugins/us-stock-analysis/skills/10k-digest"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read user-provided or publicly accessible filings",
+        "external retrieval must use host-authorized read-only tools; no account writes or trade execution"
+      ],
+      "security_review": "MIT upstream instructions reviewed and adapted to require dated primary sources and prohibit trade recommendations; instruction-only; no scripts imported; not independently certified"
+    },
+    {
+      "name": "gdpr-data-mapper",
+      "description": "Draft a GDPR data map, Record of Processing Activities, lawful-basis questions, retention review, and data-subject-rights readiness notes from supplied evidence. Use for privacy mapping and Article 30 preparation; require current jurisdiction-specific sources and DPO or counsel review. Not legal advice or compliance certification.",
+      "category": "legal-regulatory-compliance",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "JayRHa/agent-skills",
+        "path": "gdpr-data-mapper",
+        "commit": "f9a456bf34c297bd23fb234f410ec9b239ebed14",
+        "url": "https://github.com/JayRHa/agent-skills/tree/f9a456bf34c297bd23fb234f410ec9b239ebed14/gdpr-data-mapper"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery not verified"
+      ],
+      "permissions": [
+        "read supplied processing records and policies",
+        "current legal-source retrieval uses authorized read-only tools; no account writes"
+      ],
+      "security_review": "MIT instruction, reference, and template files statically reviewed and adapted against EUR-Lex GDPR and EDPB sources; no scripts or network clients; draft only, not legal advice or certification"
+    },
+    {
+      "name": "produce-ai-video",
+      "description": "Produce or revise an actual playable AI video when the user explicitly requests video generation, an actual video test, or a finished film. Interpret the story, preserve locked directing and storyboard decisions, then generate, edit, add authorized sound, review playback, and repair within scope. Creative shot ideas, workflow or Skill testing, storyboards, prompts, and requests for results within those text stages do not activate video production.",
+      "category": "ai-video-multimedia",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "62656456/ai-film-skills",
+        "path": "skills/produce-ai-video",
+        "commit": "5fda5740853969c3dcb690b5b386dd1acc4c5f02",
+        "url": "https://github.com/62656456/ai-film-skills/tree/5fda5740853969c3dcb690b5b386dd1acc4c5f02/skills/produce-ai-video"
+      },
+      "license": "Apache-2.0",
+      "dependencies": [
+        "A separately available host media-generation/editing tool; provider account, credits, and media files are not included"
+      ],
+      "compatibility": [
+        "Agent Skills format; provider discovery and media execution not verified"
+      ],
+      "permissions": [
+        "read user-approved scripts, project assets, and direction",
+        "video generation, external provider access, credits, likeness-sensitive content, music use, and publication require explicit user authorization"
+      ],
+      "security_review": "Apache-2.0 package instructions and three references statically reviewed; platform implicit-invocation config excluded; no code or media APIs included; not independently certified"
+    },
+    {
+      "name": "web-accessibility",
+      "description": "Design, build, and review accessible web interfaces using native semantics, keyboard and focus behavior, forms and recovery, responsive input, motion, assistive-technology testing, and evidence-informed WCAG 2.2 guidance. Use for a11y, ARIA, screen-reader, keyboard, focus, dialog, form, widget, or accessibility review tasks.",
+      "category": "website-mobile-design",
+      "version": "1.0.0",
+      "source": {
+        "type": "upstream",
+        "repository": "magnus919/agent-skills",
+        "path": "web-accessibility",
+        "commit": "4025ce13e5e6f4208496e7a025b6da642558d470",
+        "url": "https://github.com/magnus919/agent-skills/tree/4025ce13e5e6f4208496e7a025b6da642558d470/web-accessibility"
+      },
+      "license": "MIT",
+      "dependencies": [],
+      "compatibility": [
+        "Agent Skills format; provider discovery and accessibility-tool execution not verified"
+      ],
+      "permissions": [
+        "read authorized UI and code; external site scans or modification require explicit task scope and authorization",
+        "actual assistive-technology testing requires the target environment and installed tools"
+      ],
+      "security_review": "MIT instruction, reference, checklist, and evaluation files statically reviewed; no executable helpers; cross-skill routes adapted; no conformance claim without scoped evidence"
     }
   ]
 }

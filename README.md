@@ -1,6 +1,6 @@
 # AI Skills Hub
 
-A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 37 skills: 19 original workflows and eighteen vetted upstream skills with pinned commits, per-skill licenses, and provenance.
+A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 41 skills: 19 original workflows and twenty-two vetted upstream skills with pinned commits, per-skill licenses, and provenance.
 
 ## Quick start
 
@@ -22,12 +22,13 @@ python3 tools/skills_hub.py update --skill code-review
 python3 tools/skills_hub.py rollback --skill code-review
 ```
 
-The CLI manages skill files. It does not configure provider-specific folders or claim that Codex, Claude Code, Freebuff, Muse, Ollama-based agents, or any other agent discovers or executes a skill. See the [compatibility status](docs/COMPATIBILITY.md) and test the exact agent version before relying on discovery.
+`sync` currently supports the documented Codex and Freebuff shared path, with dry-run as the default and conflicts preserved. `doctor` reports detected runtimes and evidence without claiming skill execution. See the [compatibility status](docs/COMPATIBILITY.md) and test the exact agent version before relying on discovery.
 
 ## Contents
 
 - `skills/`: modular skills across the requested domains. Third-party skills retain their own license, source commit, and upstream notice; see [upstream research](docs/UPSTREAM_RESEARCH.md).
 - `catalog.json`: searchable metadata for category, version, provenance, license, dependencies, compatibility, permissions, and security review.
+- [Acceptance status](docs/ACCEPTANCE.md) and [coverage backlog](docs/COVERAGE.md): evidence, limits, and remaining acquisition work.
 - `tools/skills_hub.py`: standard-library CLI for listing, searching, validation, installation, and safe removal.
 - `tests/`: installer and catalog tests.
 - `.github/workflows/validate.yml`: catalog validation, tests, and secret scanning.
@@ -48,6 +49,9 @@ python3 tools/skills_hub.py update --all
 python3 tools/skills_hub.py rollback --skill code-review
 python3 tools/skills_hub.py uninstall --skill seo --target ./skills
 python3 tools/skills_hub.py uninstall --all --target ./skills
+python3 tools/skills_hub.py sync --provider codex --provider freebuff  # dry run
+python3 tools/skills_hub.py sync --provider codex --apply
+python3 tools/skills_hub.py doctor
 ```
 
 Run validation and tests:
@@ -63,4 +67,4 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Origin
 
 ## Current limits
 
-This is an active foundation, not a finished universal ecosystem. Local installation is verified; agent discovery and execution are not. `update` refreshes from this checkout’s catalog and retains one rollback snapshot per skill in `.skills-hub-backups`; it refuses locally modified skills and a second update until rollback consumes that snapshot. Upstream update checks, multi-agent synchronization, provider-specific adapters, and end-to-end skill behavior evaluation remain on the work list. Compatibility claims stay unverified until tested with the actual agent and installed version.
+This is an active foundation, not a finished universal ecosystem. Local installation is verified; agent discovery and execution are not. `update` refreshes from this checkout’s catalog and retains one rollback snapshot per skill in `.skills-hub-backups`; it refuses locally modified skills and a second update until rollback consumes that snapshot. Remote upstream update checks, synchronization to provider-specific paths beyond Codex and Freebuff, and end-to-end skill behavior evaluation remain on the work list. Compatibility claims stay unverified until tested with the actual agent and installed version.

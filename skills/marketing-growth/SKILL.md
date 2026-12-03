@@ -1,6 +1,7 @@
 ---
 name: marketing-growth
 description: Develop evidence-based marketing, positioning, acquisition, and conversion experiments.
+license: MIT
 ---
 
 # Marketing and growth

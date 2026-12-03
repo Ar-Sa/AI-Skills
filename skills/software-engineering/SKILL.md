@@ -1,6 +1,7 @@
 ---
 name: software-engineering
 description: Design, implement, debug, or improve application code and software architecture.
+license: MIT
 ---
 
 # Software engineering

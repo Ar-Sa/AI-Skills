@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: Review code changes for correctness, regressions, security, maintainability, and test gaps.
+license: MIT
 ---
 
 # Code review

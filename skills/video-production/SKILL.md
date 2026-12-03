@@ -1,6 +1,7 @@
 ---
 name: video-production
 description: Plan an original video from concept through script, storyboard, production, and accessible delivery.
+license: MIT
 ---
 
 # Video production

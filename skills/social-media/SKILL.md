@@ -1,6 +1,7 @@
 ---
 name: social-media
 description: Plan original, platform-aware social content, publishing calendars, and performance measurement.
+license: MIT
 ---
 
 # Social media content

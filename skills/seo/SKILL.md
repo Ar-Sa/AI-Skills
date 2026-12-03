@@ -1,6 +1,7 @@
 ---
 name: seo
 description: Audit and improve a website's technical SEO, discoverability, and search-focused content.
+license: MIT
 ---
 
 # Search visibility

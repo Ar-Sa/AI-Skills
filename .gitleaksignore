@@ -1,0 +1,7 @@
+# Reviewed false positives from public examples. Fingerprints are exact, so
+# all other findings remain subject to the default Gitleaks rules.
+# Mock authentication token in the Playwright fully-mocked example.
+ae141d31f7cc1b658d11f5c96f1f915d73b07a24:skills/playwright-best-practices/advanced/authentication-flows.md:generic-api-key:54
+# WebCrypto algorithm identifiers in public API documentation, not secrets.
+f11855a8ab33d3f98b7b19115bb4bb3eec42d912:skills/modern-web-guidance/guides/security/client-side-encryption.md:generic-api-key:187
+f11855a8ab33d3f98b7b19115bb4bb3eec42d912:skills/modern-web-guidance/guides/security/client-side-encryption.md:generic-api-key:201

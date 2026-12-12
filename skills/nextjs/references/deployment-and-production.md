@@ -220,7 +220,7 @@ Run with `NEXT_TEST_MODE=deploy`, `NEXT_EXTERNAL_TESTS_FILTERS=test/deploy-tests
 
 ### Verified and community adapters
 
-Verified adapters (Vercel, Bun) run the Next.js compatibility test suite. Cloudflare and Netlify are building verified adapters on the Adapter API. Custom integrations are also available: Appwrite, AWS Amplify, Cloudflare, Deno Deploy, Firebase App Hosting, Netlify.
+Adapter compatibility and custom integrations vary by provider; consult the current Next.js deployment documentation before selecting a platform.
 
 ## CDN compatibility
 

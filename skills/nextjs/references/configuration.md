@@ -659,7 +659,7 @@ Sourced from `docs/02-pages/04-api-reference/04-config/01-next-config-js/bundleP
 
 **`bundlePagesRouterDependencies`**
 - When `bundlePagesRouterDependencies: true` (stable since v15.0.0, formerly `bundlePagesExternals`), Next.js bundles all dependencies for the Pages Router, matching the automatic dependency bundling in App Router. (Source: https://nextjs.org/docs/pages/api-reference/config/next-config-js/bundlePagesRouterDependencies)
-- This enables deployment on platforms that do not install `node_modules` (e.g. Netlify On-Demand Builders, Cloudflare Pages). (Source: above)
+- This enables deployment on platforms that do not install `node_modules` (e.g. Netlify On-Demand Builders). (Source: above)
 - Opt-out specific packages with `serverExternalPackages`; those remain external even when this option is enabled, and are resolved with native Node.js `require`. (Source: above)
 - Next.js auto-externalizes a built-in list of popular packages (see [`server-external-packages.jsonc`](https://github.com/vercel/next.js/blob/canary/packages/next/src/lib/server-external-packages.jsonc)); they remain external even when `bundlePagesRouterDependencies` is enabled. (Source: https://github.com/vercel/next.js/blob/canary/docs/02-pages/04-api-reference/04-config/01-next-config-js/serverExternalPackages.mdx)
 

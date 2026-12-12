@@ -1,6 +1,6 @@
 # AI Skills Hub
 
-A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 87 skills: 21 original workflows and sixty-six vetted upstream skills with pinned commits, per-skill licenses, and provenance.
+A portable collection and manager for reusable [Agent Skills](https://agentskills.io/specification). The library currently contains 90 skills: 22 original workflows and 68 vetted upstream skills with pinned commits, per-skill licenses, and provenance.
 
 ## Quick start
 
@@ -27,6 +27,7 @@ python3 tools/skills_hub.py rollback --skill code-review
 ## Contents
 
 - `skills/`: modular skills across the requested domains. Third-party skills retain their own license, source commit, and upstream notice; see [upstream research](docs/UPSTREAM_RESEARCH.md).
+- `azure-container-apps-deploy`: deployment workflow for Azure Container Apps with Azure Database for PostgreSQL; pairs with the two pinned official Microsoft Azure skills in the catalog.
 - `catalog.json`: searchable metadata for category, version, provenance, license, dependencies, compatibility, permissions, and security review.
 - `capabilities.json`: reviewed MCP server candidates with release pins, credential variable names, transport, and permission notes. It is metadata only; servers are not installed or configured automatically.
 - [Acceptance status](docs/ACCEPTANCE.md) and [coverage backlog](docs/COVERAGE.md): evidence, limits, and remaining acquisition work.

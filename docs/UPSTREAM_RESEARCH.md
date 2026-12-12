@@ -1,6 +1,6 @@
 # Upstream skill research
 
-Research snapshot: 2026-12-02. Usage counts and repository activity change over time; recheck before each update. Popularity is a discovery signal, not a quality or licensing decision.
+Research snapshot: 2026-12-12. Usage counts and repository activity change over time; recheck before each update. Popularity is a discovery signal, not a quality or licensing decision.
 
 ## Imported
 
@@ -43,6 +43,9 @@ Research snapshot: 2026-12-02. Usage counts and repository activity change over 
 | `fastapi` | [fastapi/fastapi](https://github.com/fastapi/fastapi/tree/0f7b6fd38a70f53680cc4b78123873c41c6ae04a/fastapi/.agents/skills/fastapi), commit `0f7b6fd38a70f53680cc4b78123873c41c6ae04a` | MIT, root notice retained | Imported the official API skill and eight references. Kept deployment optional and gated; qualified provider-biased library guidance and a blanket `RootModel` prohibition. No package installs, command execution, or deployments. The repository had about 105k stars in the research snapshot, used only as a discovery signal.
 | `customer-research`, `pricing` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/68882ca594fc09dccb6385118df4b06ded66a26e/skills), commit `68882ca594fc09dccb6385118df4b06ded66a26e` | MIT, root notice retained in each skill | Selected two focused workflows from a popular, active marketing skills repository (about 51k stars in the research snapshot). Adapted interview guidance for transparency and consent, removed rigid sample/incentive claims, and framed the PMF threshold as a non-universal heuristic. Pricing guidance now avoids unsupported numeric rules and AI-search claims; live customer/pricing actions require authorization. No scripts imported or run. |
 
+| `azure-container-apps` | [MicrosoftDocs/agent-skills](https://github.com/MicrosoftDocs/agent-skills/tree/9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3/skills/azure-container-apps), commit `9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3` | CC BY 4.0, full license retained | Imported the official Container Apps skill. Adapted Microsoft-specific MCP requirements to provider-neutral documentation lookup and fixed an instruction pointing to a missing local `security.md`. Static review only. |
+| `azure-database-postgresql` | [MicrosoftDocs/agent-skills](https://github.com/MicrosoftDocs/agent-skills/tree/9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3/skills/azure-database-postgresql), commit `9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3` | CC BY 4.0, full license retained | Imported the official Azure PostgreSQL skill with the same portability and missing-file instruction fixes. Static review only. |
+
 ## Evaluated but not imported
 
 - [anthropics/skills](https://github.com/anthropics/skills) is a prominent upstream collection, but its licensing varies by skill. The `docx`, `pdf`, `pptx`, and `xlsx` license files prohibit copying and redistribution; they are excluded. Only skills with an explicit per-skill redistribution license are candidates.
@@ -67,5 +70,6 @@ The upstream [v2.5.0 release notes](https://github.com/modelcontextprotocol/serv
 
 ## Original skills
 
+- `azure-container-apps-deploy`: integration workflow for an existing application on Container Apps with PostgreSQL Flexible Server. Informed by both pinned Microsoft skills and current official Microsoft Learn pages. Cloud writes and charges require user authorization.
 - `technical-seo`: created because the evaluated SEO collection contained unsupported ranking claims and risky vendor-hosted automation. It gives an evidence-first crawl, indexation, canonicalization, structured-data, and measurement workflow. References current official [Google Search Central](https://developers.google.com/search/docs) guidance and [web.dev Core Web Vitals](https://web.dev/articles/vitals); verify volatile details when used.
 - `local-seo`: created as a focused workflow for eligible real-world businesses. It uses official [Business Profile eligibility and representation policies](https://support.google.com/business/answer/3038177) and [LocalBusiness structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/local-business). It forbids fabricated locations/reviews and gates account changes.

@@ -2,9 +2,9 @@
 
 This project uses the portable Agent Skills directory format (`SKILL.md` plus optional supporting files). Format compatibility does not prove that a particular agent discovers, loads, or follows a skill.
 
-## This Mac (checked 2026-12-02)
+## This Mac (runtime inventory checked 2026-12-02; skills synced 2026-12-12)
 
-The 87 skills are installed in `~/.agents/skills/`. The following application versions were found locally: Codex CLI `0.171.0-alpha.13.2`, Freebuff Desktop `0.0.208`, and Meta Muse `14.1`. VS Code is installed as an editor; no Claude Code, Cursor, Gemini CLI, Ollama, or OpenCode executable/application was found in the checked common paths. Installation into the shared directory is verified; end-to-end model use is not.
+All 90 catalogued skills are installed in `~/.agents/skills/`. The following application versions were found locally: Codex CLI `0.171.0-alpha.13.2`, Freebuff Desktop `0.0.208`, and Meta Muse `14.1`. VS Code is installed as an editor; no Claude Code, Cursor, Gemini CLI, Ollama, or OpenCode executable/application was found in the checked common paths. Installation into the shared directory is verified; end-to-end model use is not.
 
 | Agent or runtime | Status | Evidence |
 | --- | --- | --- |
